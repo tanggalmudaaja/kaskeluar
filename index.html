@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0, user-scalable=yes">
-    <title>Hutang Lain2 - Dana Talangan Pengeluaran - TanggalMuda</title>
+    <title>Hutang Lain2 - Talangan Pengeluaran - TanggalMuda</title>
     <!-- Tailwind CSS -->
     <script src="https://cdn.tailwindcss.com"></script>
     <!-- Google Fonts -->
@@ -43,7 +43,7 @@
                     <i class="fa-solid fa-hand-holding-dollar text-lg"></i>
                 </div>
                 <div>
-                    <h1 class="font-heading font-bold text-xs sm:text-base text-slate-900 leading-tight">Hutang Lain2 — Dana Talangan</h1>
+                    <h1 class="font-heading font-bold text-xs sm:text-base text-slate-900 leading-tight">Hutang Lain2 — Talangan</h1>
                     <p class="text-[10px] text-slate-500">Sistem Pencatatan & Penggantian Dantal</p>
                 </div>
             </div>
@@ -68,7 +68,7 @@
                 </button>
                 <button type="button" onclick="switchTab('tabFormDantal')" id="btnTabFormDantal" class="nav-tab px-3.5 py-2 rounded-xl border border-slate-200 text-slate-600 hover:bg-slate-100 whitespace-nowrap flex items-center space-x-2 cursor-pointer transition">
                     <i class="fa-solid fa-circle-plus"></i>
-                    <span>Form Hutang Dantal</span>
+                    <span>Form Hutang Talangan Pengeluaran</span>
                 </button>
                 <button type="button" onclick="switchTab('tabFormPenggantian')" id="btnTabFormPenggantian" class="nav-tab px-3.5 py-2 rounded-xl border border-slate-200 text-slate-600 hover:bg-slate-100 whitespace-nowrap flex items-center space-x-2 cursor-pointer transition">
                     <i class="fa-solid fa-money-bill-transfer"></i>
@@ -88,7 +88,7 @@
         <section id="tabDashboard" class="space-y-6">
             <div class="flex flex-col sm:flex-row justify-between items-start sm:items-center gap-3 bg-white p-4 sm:p-6 rounded-2xl border border-slate-200 shadow-sm">
                 <div>
-                    <h2 class="text-xl sm:text-2xl font-extrabold font-heading text-slate-900">Dashboard Monitoring Dana Talangan</h2>
+                    <h2 class="text-xl sm:text-2xl font-extrabold font-heading text-slate-900">Dashboard Monitoring Talangan</h2>
                     <p class="text-xs text-slate-500 mt-1">Ringkasan status hutang talangan & realisasi pengembalian dana.</p>
                 </div>
                 <div class="flex items-center space-x-2">
@@ -102,7 +102,7 @@
             <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
                 <div class="bg-white p-5 rounded-2xl border border-slate-200 shadow-sm relative overflow-hidden">
                     <div class="flex justify-between items-center">
-                        <span class="text-xs font-semibold text-slate-500 uppercase tracking-wider">Total Dana Talangan</span>
+                        <span class="text-xs font-semibold text-slate-500 uppercase tracking-wider">Total Talangan</span>
                         <div class="w-9 h-9 bg-amber-100 text-amber-700 rounded-xl flex items-center justify-center text-sm font-bold">
                             <i class="fa-solid fa-wallet"></i>
                         </div>
@@ -122,7 +122,7 @@
                 </div>
                 <div class="bg-white p-5 rounded-2xl border border-slate-200 shadow-sm relative overflow-hidden">
                     <div class="flex justify-between items-center">
-                        <span class="text-xs font-semibold text-slate-500 uppercase tracking-wider">Sisa Hutang Dantal</span>
+                        <span class="text-xs font-semibold text-slate-500 uppercase tracking-wider">Sisa Hutang Talangan Pengeluaran</span>
                         <div class="w-9 h-9 bg-rose-100 text-rose-700 rounded-xl flex items-center justify-center text-sm font-bold">
                             <i class="fa-solid fa-clock-rotate-left"></i>
                         </div>
@@ -210,10 +210,10 @@
                 <div class="text-center pb-4 border-b border-slate-100">
                     <div class="inline-flex items-center space-x-2 px-3 py-1 bg-amber-50 border border-amber-200 text-amber-800 rounded-full text-xs font-semibold mb-2">
                         <i class="fa-solid fa-hand-holding-dollar"></i>
-                        <span>Input Dana Talangan Pengeluaran</span>
+                        <span>Input Talangan Pengeluaran</span>
                     </div>
-                    <h2 class="text-xl sm:text-2xl font-extrabold font-heading text-slate-900">Hutang Lain2 — Dana Talangan Pengeluaran</h2>
-                    <p class="text-xs text-slate-500 mt-1">Silakan lengkapi formulir pencatatan dana talangan di bawah ini.</p>
+                    <h2 class="text-xl sm:text-2xl font-extrabold font-heading text-slate-900">Hutang Lain2 — Talangan Pengeluaran</h2>
+                    <p class="text-xs text-slate-500 mt-1">Silakan lengkapi formulir pencatatan Talangan di bawah ini.</p>
                 </div>
 
                 <form id="expenseForm" onsubmit="handleFormSubmit(event)" class="space-y-4 text-xs sm:text-sm">
@@ -240,15 +240,15 @@
                     </div>
 
                     <div>
-                        <label class="block font-semibold uppercase tracking-wider text-slate-700 mb-1">Nama Karyawan *</label>
+                        <label class="block font-semibold uppercase tracking-wider text-slate-700 mb-1">Pemberi Talangan *</label>
                         <select id="expEmployee" onchange="handleEmployeeChange(this)" required class="w-full px-3.5 py-2.5 rounded-xl custom-input">
                             <option value="Sugi Puswanto">Sugi Puswanto</option>
                             <option value="Lainnya">Lainnya (Input Manual)...</option>
                         </select>
                     </div>
                     <div id="containerManualEmployee" class="hidden">
-                        <label class="block font-semibold uppercase tracking-wider text-slate-700 mb-1">Nama Karyawan Baru *</label>
-                        <input type="text" id="manualEmployeeInput" placeholder="Ketik nama karyawan" class="w-full px-3.5 py-2.5 rounded-xl custom-input">
+                        <label class="block font-semibold uppercase tracking-wider text-slate-700 mb-1">Pemberi Talangan Baru *</label>
+                        <input type="text" id="manualEmployeeInput" placeholder="Ketik Pemberi Talangan" class="w-full px-3.5 py-2.5 rounded-xl custom-input">
                     </div>
 
                     <div>
@@ -271,13 +271,13 @@
 
                     <div>
                         <label class="block font-semibold uppercase tracking-wider text-slate-700 mb-1">Keterangan *</label>
-                        <textarea id="expNote" rows="3" required placeholder="Tuliskan keterangan detail pengeluaran dana talangan..." class="w-full px-3.5 py-2.5 rounded-xl custom-input"></textarea>
+                        <textarea id="expNote" rows="3" required placeholder="Tuliskan keterangan detail pengeluaran Talangan..." class="w-full px-3.5 py-2.5 rounded-xl custom-input"></textarea>
                     </div>
 
                     <div class="pt-2">
                         <button type="submit" id="btnSubmitForm" class="w-full py-3.5 bg-brand-600 hover:bg-brand-700 text-white font-bold rounded-xl shadow-lg shadow-brand-600/30 transition text-sm cursor-pointer flex items-center justify-center space-x-2">
                             <i class="fa-solid fa-floppy-disk"></i>
-                            <span>Simpan Hutang Dantal</span>
+                            <span>Simpan Hutang Talangan Pengeluaran</span>
                         </button>
                     </div>
                 </form>
@@ -290,10 +290,10 @@
                 <div class="text-center pb-4 border-b border-slate-100">
                     <div class="inline-flex items-center space-x-2 px-3 py-1 bg-emerald-50 border border-emerald-200 text-emerald-800 rounded-full text-xs font-semibold mb-2">
                         <i class="fa-solid fa-money-bill-transfer"></i>
-                        <span>Pengembalian Dana Talangan</span>
+                        <span>Pengembalian Talangan</span>
                     </div>
                     <h2 class="text-xl sm:text-2xl font-extrabold font-heading text-slate-900">Form Pembayaran Penggantian Dantal</h2>
-                    <p class="text-xs text-slate-500 mt-1">Gunakan form ini untuk mencatat pembayaran pelunasan dana talangan karyawan.</p>
+                    <p class="text-xs text-slate-500 mt-1">Gunakan form ini untuk mencatat pembayaran pelunasan Talangan karyawan.</p>
                 </div>
 
                 <form id="repayForm" onsubmit="handleRepayFormSubmit(event)" class="space-y-4 text-xs sm:text-sm">
@@ -416,7 +416,7 @@
                 <div class="flex flex-col lg:flex-row lg:items-center justify-between gap-4 border-b border-slate-100 pb-4">
                     <div>
                         <h2 class="font-heading font-bold text-lg sm:text-xl text-slate-900 leading-tight">Laporan & Detail Transaksi Dantal</h2>
-                        <p class="text-xs text-slate-500">Tabel histori lengkap pencatatan & status pelunasan dana talangan.</p>
+                        <p class="text-xs text-slate-500">Tabel histori lengkap pencatatan & status pelunasan Talangan.</p>
                     </div>
                 </div>
 
@@ -651,7 +651,7 @@
         }
 
         function executeSaveExpense() {
-            showAlert('Sedang Memproses', 'Menyimpan data hutang dana talangan...', true, true);
+            showAlert('Sedang Memproses', 'Menyimpan data hutang Talangan...', true, true);
 
             let payload = pendingExpensePayload;
             
@@ -666,7 +666,7 @@
             })
             .then(res => res.json())
             .then(res => {
-                showAlert('Berhasil Disimpan', res.message || 'Data hutang dantal berhasil disimpan ke Google Sheet!', true, false);
+                showAlert('Berhasil Disimpan', res.message || 'Data Hutang Talangan Pengeluaran berhasil disimpan ke Google Sheet!', true, false);
                 resetExpenseForm();
             })
             .catch(err => {
@@ -967,8 +967,8 @@
             };
 
             confirmActionType = "SAVE_EXPENSE";
-            document.getElementById('confirmModalTitle').innerText = "Konfirmasi Hutang Dana Talangan";
-            document.getElementById('confirmModalSub').innerText = "Apakah data pengajuan hutang dantal ini sudah tepat?";
+            document.getElementById('confirmModalTitle').innerText = "Konfirmasi Hutang Talangan";
+            document.getElementById('confirmModalSub').innerText = "Apakah data pengajuan Hutang Talangan Pengeluaran ini sudah tepat?";
             
             document.getElementById('confirmSummaryBox').innerHTML = `
                 <p><b>ID Transaksi:</b> ${pendingExpensePayload.id_transaksi}</p>
@@ -1236,7 +1236,7 @@
         }
 
         function executeSaveRepayment() {
-            showAlert('Sedang Memproses', 'Memproses pelunasan penggantian dana talangan...', true, true);
+            showAlert('Sedang Memproses', 'Memproses pelunasan penggantian Talangan...', true, true);
 
             let payload = pendingRepayPayload;
             let emp = payload.nama_karyawan;
