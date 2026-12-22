@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0, user-scalable=yes">
-    <title>Hutang Lain2 - Talangan Pengeluaran - TanggalMuda</title>
+    <title>Hutang Lain2 - Talangan Biaya oleh Pak Sugi - TanggalMuda</title>
     <!-- Tailwind CSS -->
     <script src="https://cdn.tailwindcss.com"></script>
     <!-- Google Fonts -->
@@ -43,7 +43,7 @@
                     <i class="fa-solid fa-hand-holding-dollar text-lg"></i>
                 </div>
                 <div>
-                    <h1 class="font-heading font-bold text-xs sm:text-base text-slate-900 leading-tight">Hutang Lain2 - Talangan Pengeluaran</h1>
+                    <h1 class="font-heading font-bold text-xs sm:text-base text-slate-900 leading-tight">Hutang Lain2 - Talangan Biaya oleh Pak Sugi</h1>
                     <p class="text-[10px] text-slate-500">Sistem Pencatatan & Penggantian Talangan</p>
                 </div>
             </div>
@@ -58,7 +58,7 @@
                 </button>
                 <button type="button" onclick="switchTab('tabFormDantal')" id="btnTabFormDantal" class="nav-tab px-3.5 py-2 rounded-xl border border-slate-200 text-slate-600 hover:bg-slate-100 whitespace-nowrap flex items-center space-x-2 cursor-pointer transition">
                     <i class="fa-solid fa-circle-plus"></i>
-                    <span>Form Hutang Talangan Pengeluaran</span>
+                    <span>Form Hutang Talangan Biaya oleh Pak Sugi</span>
                 </button>
                 <button type="button" onclick="switchTab('tabFormPenggantian')" id="btnTabFormPenggantian" class="nav-tab px-3.5 py-2 rounded-xl border border-slate-200 text-slate-600 hover:bg-slate-100 whitespace-nowrap flex items-center space-x-2 cursor-pointer transition">
                     <i class="fa-solid fa-money-bill-transfer"></i>
@@ -84,7 +84,7 @@
                 <div class="flex items-center space-x-2">
                     <span class="text-xs text-slate-500 font-semibold"><i class="fa-solid fa-filter text-brand-600 mr-1"></i> Filter:</span>
                     <select id="dashFilterEmployee" onchange="renderDashboard()" class="text-xs py-2 px-3 rounded-xl border border-slate-300 font-medium bg-slate-50 focus:outline-none focus:border-brand-600">
-                        <option value="ALL">Semua Pemberi Talangan</option>
+                        <option value="ALL">Semua Pembayaran Kepada</option>
                     </select>
                 </div>
             </div>
@@ -112,7 +112,7 @@
                 </div>
                 <div class="bg-white p-5 rounded-2xl border border-slate-200 shadow-sm relative overflow-hidden">
                     <div class="flex justify-between items-center">
-                        <span class="text-xs font-semibold text-slate-500 uppercase tracking-wider">Sisa Hutang Talangan Pengeluaran</span>
+                        <span class="text-xs font-semibold text-slate-500 uppercase tracking-wider">Sisa Hutang Talangan Biaya oleh Pak Sugi</span>
                         <div class="w-9 h-9 bg-rose-100 text-rose-700 rounded-xl flex items-center justify-center text-sm font-bold">
                             <i class="fa-solid fa-clock-rotate-left"></i>
                         </div>
@@ -134,8 +134,8 @@
                 </div>
             </div>
 
-            <!-- Tabel Summary & Rincian Bulan Ini -->
-            <div class="grid grid-cols-1 lg:grid-cols-2 gap-6 mt-6">
+            <!-- Tabel Summary & Rincian Bulan Ini (Horizontal / Full-Width Stack) -->
+            <div class="grid grid-cols-1 gap-6 mt-6">
                 
                 <!-- Tabel 1: Summary Tahunan -->
                 <div class="bg-white p-5 rounded-2xl border border-slate-200 shadow-sm flex flex-col">
@@ -148,14 +148,14 @@
                         </select>
                     </div>
                     <div class="overflow-x-auto custom-scrollbar flex-grow">
-                        <table class="w-full text-left text-xs border-collapse">
+                        <table class="w-full text-left text-[11px] sm:text-xs border-collapse">
                             <thead>
                                 <tr class="bg-slate-100 text-slate-600 border-b border-slate-200 uppercase tracking-wider">
-                                    <th class="p-2 font-bold">Bulan</th>
-                                    <th class="p-2 font-bold text-right">Saldo Awal</th>
-                                    <th class="p-2 font-bold text-right text-rose-700">+ Mutasi Talangan</th>
-                                    <th class="p-2 font-bold text-right text-emerald-700">- Mutasi Ganti</th>
-                                    <th class="p-2 font-bold text-right">Saldo Akhir</th>
+                                    <th class="py-2 px-2.5 font-bold whitespace-nowrap">Bulan</th>
+                                    <th class="py-2 px-2.5 font-bold text-right whitespace-nowrap">Saldo Awal</th>
+                                    <th class="py-2 px-2.5 font-bold text-right text-rose-700 whitespace-nowrap">+ Mutasi Talangan</th>
+                                    <th class="py-2 px-2.5 font-bold text-right text-emerald-700 whitespace-nowrap">- Mutasi Ganti</th>
+                                    <th class="py-2 px-2.5 font-bold text-right whitespace-nowrap">Saldo Akhir</th>
                                 </tr>
                             </thead>
                             <tbody id="summaryTableBody">
@@ -176,18 +176,77 @@
                         </select>
                     </div>
                     <div class="overflow-x-auto custom-scrollbar flex-grow">
-                        <table class="w-full text-left text-xs border-collapse">
+                        <table class="w-full text-left text-[11px] sm:text-xs border-collapse">
                             <thead>
                                 <tr class="bg-slate-100 text-slate-600 border-b border-slate-200 uppercase tracking-wider">
-                                    <th class="p-2 font-bold">Tanggal</th>
-                                    <th class="p-2 font-bold text-right text-rose-700">Total Talangan</th>
-                                    <th class="p-2 font-bold text-right text-emerald-700">Total Diganti</th>
+                                    <th class="py-2 px-2.5 font-bold whitespace-nowrap">Tanggal</th>
+                                    <th class="py-2 px-2.5 font-bold text-right text-rose-700 whitespace-nowrap">Total Talangan</th>
+                                    <th class="py-2 px-2.5 font-bold text-right text-emerald-700 whitespace-nowrap">Total Diganti</th>
                                 </tr>
                             </thead>
                             <tbody id="currentMonthTableBody">
                                 <!-- Data diisi oleh JS -->
                             </tbody>
                         </table>
+                    </div>
+                </div>
+
+                <!-- Tabel 3: Detail Transaksi Rentang Tanggal + Download PDF -->
+                <div class="bg-white p-5 rounded-2xl border border-slate-200 shadow-sm flex flex-col space-y-4">
+                    <div class="flex flex-col lg:flex-row lg:items-center justify-between gap-3 border-b border-slate-100 pb-3">
+                        <div>
+                            <h3 class="font-bold font-heading text-slate-900 flex items-center">
+                                <i class="fa-solid fa-receipt text-brand-600 mr-2"></i> Detail Transaksi (Rentang Tanggal)
+                            </h3>
+                            <p class="text-[11px] text-slate-500 mt-0.5">Filter transaksi dari tanggal tertentu s/d tanggal tertentu dan unduh laporannya sebagai PDF.</p>
+                        </div>
+                        <div class="flex flex-wrap items-center gap-2 text-xs">
+                            <div class="flex items-center bg-slate-50 border border-slate-300 rounded-lg px-2 py-1">
+                                <span class="text-[10px] font-bold text-slate-500 mr-1.5 uppercase">Dari</span>
+                                <input type="date" id="dashDetailStartDate" onchange="renderDashboardDetailTransactions()" class="bg-transparent text-slate-800 font-medium focus:outline-none">
+                            </div>
+                            <div class="flex items-center bg-slate-50 border border-slate-300 rounded-lg px-2 py-1">
+                                <span class="text-[10px] font-bold text-slate-500 mr-1.5 uppercase">s/d</span>
+                                <input type="date" id="dashDetailEndDate" onchange="renderDashboardDetailTransactions()" class="bg-transparent text-slate-800 font-medium focus:outline-none">
+                            </div>
+                            <button type="button" onclick="resetDashboardDetailDates()" class="px-2.5 py-1.5 rounded-lg border border-slate-300 bg-white hover:bg-slate-100 text-slate-700 font-semibold cursor-pointer transition" title="Reset Rentang Tanggal">
+                                <i class="fa-solid fa-rotate-left"></i>
+                            </button>
+                            <button type="button" onclick="downloadDashboardDetailPDF()" class="px-3 py-1.5 rounded-lg bg-rose-600 hover:bg-rose-700 text-white font-semibold cursor-pointer transition shadow-sm flex items-center space-x-1.5">
+                                <i class="fa-solid fa-file-pdf"></i>
+                                <span>Download PDF</span>
+                            </button>
+                        </div>
+                    </div>
+
+                    <div class="overflow-x-auto custom-scrollbar">
+                        <table class="w-full text-left text-[11px] sm:text-xs border-collapse">
+                            <thead>
+                                <tr class="bg-slate-100 text-slate-600 border-b border-slate-200 uppercase tracking-wider">
+                                    <th class="py-2 px-2.5 font-bold whitespace-nowrap">ID Trx</th>
+                                    <th class="py-2 px-2.5 font-bold whitespace-nowrap">Tanggal</th>
+                                    <th class="py-2 px-2.5 font-bold whitespace-nowrap">Pembayaran Kepada</th>
+                                    <th class="py-2 px-2.5 font-bold whitespace-nowrap">Kategori</th>
+                                    <th class="py-2 px-2.5 font-bold whitespace-nowrap">Keterangan</th>
+                                    <th class="py-2 px-2.5 font-bold text-right whitespace-nowrap">Nominal</th>
+                                    <th class="py-2 px-2.5 font-bold text-right text-emerald-700 whitespace-nowrap">Diganti</th>
+                                    <th class="py-2 px-2.5 font-bold text-right text-rose-700 whitespace-nowrap">Sisa Hutang</th>
+                                    <th class="py-2 px-2.5 font-bold text-center whitespace-nowrap">Status</th>
+                                </tr>
+                            </thead>
+                            <tbody id="dashDetailTableBody">
+                                <!-- Data diisi oleh JS -->
+                            </tbody>
+                        </table>
+                    </div>
+
+                    <div class="flex flex-col sm:flex-row justify-between items-start sm:items-center gap-2 pt-2 border-t border-slate-100 text-xs text-slate-600">
+                        <div>Menampilkan <span id="dashDetailCount" class="font-bold text-slate-900">0</span> transaksi</div>
+                        <div class="flex flex-wrap gap-4 font-mono font-bold">
+                            <span>Total Nominal: <span id="dashDetailTotalNominal" class="text-slate-900">Rp 0</span></span>
+                            <span>Total Diganti: <span id="dashDetailTotalPaid" class="text-emerald-600">Rp 0</span></span>
+                            <span>Sisa Hutang: <span id="dashDetailTotalBalance" class="text-rose-600">Rp 0</span></span>
+                        </div>
                     </div>
                 </div>
 
@@ -200,17 +259,27 @@
                 <div class="text-center pb-4 border-b border-slate-100">
                     <div class="inline-flex items-center space-x-2 px-3 py-1 bg-amber-50 border border-amber-200 text-amber-800 rounded-full text-xs font-semibold mb-2">
                         <i class="fa-solid fa-hand-holding-dollar"></i>
-                        <span>Input Talangan Pengeluaran</span>
+                        <span>Input Talangan Biaya oleh Pak Sugi</span>
                     </div>
-                    <h2 class="text-xl sm:text-2xl font-extrabold font-heading text-slate-900">Hutang Lain2 — Talangan Pengeluaran</h2>
+                    <h2 class="text-xl sm:text-2xl font-extrabold font-heading text-slate-900">Hutang Lain2 — Talangan Biaya oleh Pak Sugi</h2>
                     <p class="text-xs text-slate-500 mt-1">Silakan lengkapi formulir pencatatan Talangan di bawah ini.</p>
                 </div>
 
                 <form id="expenseForm" onsubmit="handleFormSubmit(event)" class="space-y-4 text-xs sm:text-sm">
                     <div>
-                        <label class="block font-semibold uppercase tracking-wider text-slate-700 mb-1">
-                            Bukti Transaksi (Gambar / PDF) — Maks 20 File
-                        </label>
+                        <label class="block font-semibold uppercase tracking-wider text-slate-700 mb-1">Pembayaran Kepada *</label>
+                        <select id="expEmployee" onchange="handleEmployeeChange(this)" required class="w-full px-3.5 py-2.5 rounded-xl custom-input">
+                            <option value="">-- Pilih Pembayaran Kepada --</option>
+                            <option value="Lainnya">Lainnya (Input Manual)...</option>
+                        </select>
+                    </div>
+                    <div id="containerManualEmployee" class="hidden">
+                        <label class="block font-semibold uppercase tracking-wider text-slate-700 mb-1">Pembayaran Kepada Baru *</label>
+                        <input type="text" id="manualEmployeeInput" placeholder="Ketik Pembayaran Kepada" class="w-full px-3.5 py-2.5 rounded-xl custom-input">
+                    </div>
+
+                    <div>
+                        <label class="block font-semibold uppercase tracking-wider text-slate-700 mb-1">Bukti Transaksi (Gambar / PDF) — Maks 20 File</label>
                         <div class="flex flex-wrap gap-2 mb-2">
                             <button type="button" onclick="triggerFileInput()" class="px-3.5 py-2 bg-slate-100 hover:bg-slate-200 text-slate-700 font-semibold rounded-xl text-xs border border-slate-300 cursor-pointer shadow-xs transition">
                                 <i class="fa-solid fa-folder-open mr-1.5 text-brand-600"></i> Pilih File / Galeri
@@ -227,18 +296,6 @@
                     <div>
                         <label class="block font-semibold uppercase tracking-wider text-slate-700 mb-1">Tanggal Transaksi *</label>
                         <input type="date" id="expDate" required class="w-full px-3.5 py-2.5 rounded-xl custom-input">
-                    </div>
-
-                    <div>
-                        <label class="block font-semibold uppercase tracking-wider text-slate-700 mb-1">Pemberi Talangan *</label>
-                        <select id="expEmployee" onchange="handleEmployeeChange(this)" required class="w-full px-3.5 py-2.5 rounded-xl custom-input">
-                            <option value="Sugi Puswanto">Sugi Puswanto</option>
-                            <option value="Lainnya">Lainnya (Input Manual)...</option>
-                        </select>
-                    </div>
-                    <div id="containerManualEmployee" class="hidden">
-                        <label class="block font-semibold uppercase tracking-wider text-slate-700 mb-1">Pemberi Talangan Baru *</label>
-                        <input type="text" id="manualEmployeeInput" placeholder="Ketik Pemberi Talangan" class="w-full px-3.5 py-2.5 rounded-xl custom-input">
                     </div>
 
                     <div>
@@ -267,7 +324,7 @@
                     <div class="pt-2">
                         <button type="submit" id="btnSubmitForm" class="w-full py-3.5 bg-brand-600 hover:bg-brand-700 text-white font-bold rounded-xl shadow-lg shadow-brand-600/30 transition text-sm cursor-pointer flex items-center justify-center space-x-2">
                             <i class="fa-solid fa-floppy-disk"></i>
-                            <span>Simpan Hutang Talangan Pengeluaran</span>
+                            <span>Simpan Hutang Talangan Biaya oleh Pak Sugi</span>
                         </button>
                     </div>
                 </form>
@@ -290,13 +347,6 @@
                     <div>
                         <label class="block font-semibold uppercase tracking-wider text-slate-700 mb-1">Tanggal Pembayaran *</label>
                         <input type="date" id="repayDate" required class="w-full px-3.5 py-2.5 rounded-xl custom-input">
-                    </div>
-
-                    <div>
-                        <label class="block font-semibold uppercase tracking-wider text-slate-700 mb-1">Pemberi Talangan *</label>
-                        <select id="repayEmployee" onchange="onRepayEmployeeChange()" required class="w-full px-3.5 py-2.5 rounded-xl custom-input font-medium">
-                            <option value="">-- Pilih Pemberi Talangan --</option>
-                        </select>
                     </div>
 
                     <div>
@@ -327,7 +377,7 @@
                             </button>
                         </div>
                         <div id="repayCheckboxesContainer" class="max-h-60 overflow-y-auto border border-slate-200 rounded-xl p-3 bg-slate-50/50 space-y-2 custom-scrollbar">
-                            <p class="text-xs text-slate-400 italic">Pilih pemberi talangan terlebih dahulu.</p>
+                            <p class="text-xs text-slate-400 italic">Memuat daftar transaksi Sugi Puswanto...</p>
                         </div>
                         <div id="containerApplySelectedTotal" class="hidden text-right">
                             <button type="button" onclick="applySelectedTotalToNominal()" class="text-[11px] font-semibold text-emerald-700 hover:text-emerald-800 bg-emerald-50 hover:bg-emerald-100 px-2.5 py-1 rounded-lg border border-emerald-200 transition">
@@ -349,10 +399,10 @@
                     <div class="bg-slate-50 border border-slate-200 rounded-xl p-4 space-y-2">
                         <h4 class="font-bold text-xs uppercase tracking-wider text-slate-700 flex items-center justify-between">
                             <span>Simulasi Alokasi Penggantian</span>
-                            <span id="repayTotalAvailable" class="text-brand-700">Sisa Hutang Pemberi Talangan: Rp 0</span>
+                            <span id="repayTotalAvailable" class="text-brand-700">Sisa Hutang Kepada Sugi Puswanto: Rp 0</span>
                         </h4>
                         <div id="repayPreviewList" class="text-xs text-slate-600 space-y-1.5 max-h-40 overflow-y-auto">
-                            <p class="text-slate-400 italic">Pilih pemberi talangan & masukkan nominal untuk melihat simulasi alokasi pembayaran.</p>
+                            <p class="text-slate-400 italic">Masukkan nominal untuk melihat simulasi alokasi pembayaran.</p>
                         </div>
                     </div>
 
@@ -374,11 +424,6 @@
                         </h3>
                         <p class="text-xs text-slate-500">Catatan histori riwayat pembayaran penggantian talangan yang pernah dilakukan.</p>
                     </div>
-                    <div>
-                        <select id="historyFilterEmployee" onchange="renderPaymentHistory()" class="text-xs py-1.5 px-3 rounded-xl border border-slate-300 font-medium bg-slate-50">
-                            <option value="ALL">Semua Pemberi Talangan</option>
-                        </select>
-                    </div>
                 </div>
 
                 <div class="overflow-x-auto custom-scrollbar rounded-xl border border-slate-200">
@@ -386,7 +431,7 @@
                         <thead>
                             <tr class="bg-slate-100 text-slate-700 font-bold uppercase tracking-wider border-b border-slate-200">
                                 <th class="py-3 px-3">Tanggal Bayar</th>
-                                <th class="py-3 px-3">Pemberi Talangan</th>
+                                <th class="py-3 px-3">Pembayaran Kepada</th>
                                 <th class="py-3 px-3">Mode</th>
                                 <th class="py-3 px-3 text-right">Nominal Bayar</th>
                                 <th class="py-3 px-3">Keterangan / Referensi</th>
@@ -414,7 +459,7 @@
                 <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-3">
                     <div class="relative lg:col-span-2">
                         <i class="fa-solid fa-magnifying-glass absolute left-3.5 top-3 text-slate-400 text-xs"></i>
-                        <input type="text" id="reportSearch" oninput="renderReportTable()" placeholder="Cari ID, Pemberi Talangan, Kategori, Keterangan..." class="w-full pl-9 pr-3 py-2 rounded-xl custom-input text-xs">
+                        <input type="text" id="reportSearch" oninput="renderReportTable()" placeholder="Cari ID, Pembayaran Kepada, Kategori, Keterangan..." class="w-full pl-9 pr-3 py-2 rounded-xl custom-input text-xs">
                     </div>
                     
                     <div class="relative">
@@ -430,7 +475,7 @@
                     <div>
                         <select id="reportFilterStatus" onchange="renderReportTable()" class="w-full px-3 py-2 rounded-xl custom-input text-xs font-medium">
                             <option value="ALL">Semua Status</option>
-                            <option value="Belum">Belum Lunas</option>
+                            <option value="Belum">Belum di Ganti</option>
                             <option value="Sebagian">Sebagian</option>
                             <option value="Lunas">Lunas</option>
                         </select>
@@ -438,7 +483,7 @@
                     
                     <div class="lg:col-span-5">
                          <select id="reportFilterEmployee" onchange="renderReportTable()" class="w-full sm:w-1/3 px-3 py-2 rounded-xl custom-input text-xs font-medium">
-                            <option value="ALL">Semua Pemberi Talangan</option>
+                            <option value="ALL">Semua Pembayaran Kepada</option>
                         </select>
                     </div>
                 </div>
@@ -449,7 +494,7 @@
                             <tr class="bg-slate-100 text-slate-700 font-bold uppercase tracking-wider border-b border-slate-200">
                                 <th class="py-3 px-3">ID Trx</th>
                                 <th class="py-3 px-3">Tanggal</th>
-                                <th class="py-3 px-3">Pemberi Talangan</th>
+                                <th class="py-3 px-3">Pembayaran Kepada</th>
                                 <th class="py-3 px-3">Kategori</th>
                                 <th class="py-3 px-3 text-right">Nominal</th>
                                 <th class="py-3 px-3 text-right">Diganti</th>
@@ -499,9 +544,9 @@
             </div>
         </div>
 
-        <!-- Modal Edit Transaksi & Lampiran -->
-        <div id="editModal" class="hidden fixed inset-0 z-50 bg-black/70 backdrop-blur-sm flex items-center justify-center p-4 overflow-y-auto">
-            <div class="bg-white rounded-2xl max-w-lg w-full p-6 space-y-4 shadow-2xl border border-slate-100 my-8">
+        <!-- Modal Edit Transaksi & Lampiran Bukti -->
+        <div id="editModal" class="hidden fixed inset-0 z-50 bg-black/70 backdrop-blur-sm flex items-center justify-center p-4">
+            <div class="bg-white rounded-2xl max-w-lg w-full p-6 space-y-4 shadow-2xl border border-slate-100 max-h-[90vh] overflow-y-auto custom-scrollbar">
                 <div class="flex items-center justify-between border-b border-slate-100 pb-3">
                     <div class="flex items-center space-x-3 text-blue-600">
                         <div class="w-10 h-10 rounded-xl bg-blue-50 flex items-center justify-center text-lg">
@@ -509,11 +554,11 @@
                         </div>
                         <div>
                             <h3 class="font-bold text-slate-900 text-sm sm:text-base">Edit Transaksi Talangan</h3>
-                            <p id="editModalTrxIdLabel" class="text-xs text-slate-500 font-mono font-semibold">TRX-000000</p>
+                            <p class="text-xs text-slate-500">ID: <span id="editModalTrxIdLabel" class="font-mono font-bold text-slate-700">-</span></p>
                         </div>
                     </div>
-                    <button type="button" onclick="closeEditModal()" class="text-slate-400 hover:text-slate-600 text-lg cursor-pointer">
-                        <i class="fa-solid fa-xmark"></i>
+                    <button type="button" onclick="closeEditModal()" class="text-slate-400 hover:text-slate-600 cursor-pointer">
+                        <i class="fa-solid fa-xmark text-lg"></i>
                     </button>
                 </div>
 
@@ -537,7 +582,7 @@
                         </div>
                     </div>
                     <div>
-                        <label class="block font-semibold uppercase tracking-wider text-slate-700 mb-1">Pemberi Talangan *</label>
+                        <label class="block font-semibold uppercase tracking-wider text-slate-700 mb-1">Pembayaran Kepada *</label>
                         <input type="text" id="editExpEmployee" required class="w-full px-3 py-2 rounded-xl custom-input">
                     </div>
                     <div>
@@ -691,7 +736,7 @@
             })
             .then(res => res.json())
             .then(res => {
-                showAlert('Berhasil Disimpan', res.message || 'Data Hutang Talangan Pengeluaran berhasil disimpan ke Google Sheet!', true, false);
+                showAlert('Berhasil Disimpan', res.message || 'Data Hutang Talangan Biaya oleh Pak Sugi berhasil disimpan ke Google Sheet!', true, false);
                 resetExpenseForm();
                 fetchDataFromBackend(false);
             })
@@ -742,7 +787,6 @@
             }
             if (tabId === 'tabLaporan') renderReportTable();
 
-            // Sinkronisasi otomatis di latar belakang setiap kali berpindah tab
             fetchDataFromBackend(false);
         }
 
@@ -779,7 +823,6 @@
         function triggerFileInput() { document.getElementById('receiptFileInput').click(); }
         function triggerCameraInput() { document.getElementById('cameraCaptureInput').click(); }
 
-        // Helper kompresi gambar agar upload multi-file jauh lebih cepat
         function compressImageFile(file, maxWidth = 1280, quality = 0.7) {
             return new Promise((resolve) => {
                 const reader = new FileReader();
@@ -976,28 +1019,10 @@
 
         function populateEmployeeDropdowns() {
             let employees = Array.from(new Set(localStore.map(x => x.nama_karyawan))).filter(Boolean);
-            
-            let repaySel = document.getElementById('repayEmployee');
-            let currentRepayVal = repaySel.value;
-            repaySel.innerHTML = '<option value="">-- Pilih Pemberi Talangan --</option>';
-            employees.forEach(emp => {
-                repaySel.innerHTML += `<option value="${emp}">${emp}</option>`;
-            });
-            if(employees.includes(currentRepayVal)) repaySel.value = currentRepayVal;
-
-            let histSel = document.getElementById('historyFilterEmployee');
-            let currentHistVal = histSel ? histSel.value : 'ALL';
-            if (histSel) {
-                histSel.innerHTML = '<option value="ALL">Semua Pemberi Talangan</option>';
-                employees.forEach(emp => {
-                    histSel.innerHTML += `<option value="${emp}">${emp}</option>`;
-                });
-                if(employees.includes(currentHistVal)) histSel.value = currentHistVal;
-            }
 
             let dashSel = document.getElementById('dashFilterEmployee');
             let currentDashVal = dashSel.value;
-            dashSel.innerHTML = '<option value="ALL">Semua Pemberi Talangan</option>';
+            dashSel.innerHTML = '<option value="ALL">Semua Pembayaran Kepada</option>';
             employees.forEach(emp => {
                 dashSel.innerHTML += `<option value="${emp}">${emp}</option>`;
             });
@@ -1005,7 +1030,7 @@
 
             let repSel = document.getElementById('reportFilterEmployee');
             let currentRepVal = repSel.value;
-            repSel.innerHTML = '<option value="ALL">Semua Pemberi Talangan</option>';
+            repSel.innerHTML = '<option value="ALL">Semua Pembayaran Kepada</option>';
             employees.forEach(emp => {
                 repSel.innerHTML += `<option value="${emp}">${emp}</option>`;
             });
@@ -1036,12 +1061,12 @@
 
             confirmActionType = "SAVE_EXPENSE";
             document.getElementById('confirmModalTitle').innerText = "Konfirmasi Hutang Talangan";
-            document.getElementById('confirmModalSub').innerText = "Apakah data pengajuan Hutang Talangan Pengeluaran ini sudah tepat?";
+            document.getElementById('confirmModalSub').innerText = "Apakah data pengajuan Hutang Talangan Biaya oleh Pak Sugi ini sudah tepat?";
             
             document.getElementById('confirmSummaryBox').innerHTML = `
                 <p><b>ID Transaksi:</b> ${pendingExpensePayload.id_transaksi}</p>
                 <p><b>Tanggal:</b> ${pendingExpensePayload.tanggal}</p>
-                <p><b>Pemberi Talangan:</b> ${pendingExpensePayload.nama_karyawan}</p>
+                <p><b>Pembayaran Kepada:</b> ${pendingExpensePayload.nama_karyawan}</p>
                 <p><b>Kategori:</b> ${pendingExpensePayload.kategori}</p>
                 <p><b>Nominal Talangan:</b> <span class="text-brand-700 font-bold">${formatRp(pendingExpensePayload.nominal)}</span></p>
                 <p><b>Keterangan:</b> ${pendingExpensePayload.keterangan}</p>
@@ -1063,38 +1088,34 @@
         }
 
         function onRepayEmployeeChange() {
-            let emp = document.getElementById('repayEmployee').value;
+            let emp = "Sugi Puswanto";
             let checkboxesContainer = document.getElementById('repayCheckboxesContainer');
             checkboxesContainer.innerHTML = '';
 
-            if (emp) {
-                let unp = localStore.filter(x => x.nama_karyawan === emp && x.sisa_hutang > 0)
-                                    .sort((a, b) => new Date(a.tanggal) - new Date(b.tanggal));
-                
-                if (unp.length === 0) {
-                    checkboxesContainer.innerHTML = '<p class="text-xs text-slate-400 italic">Tidak ada transaksi yang belum lunas untuk pemberi talangan ini.</p>';
-                } else {
-                    unp.forEach(trx => {
-                        let div = document.createElement('label');
-                        div.className = "flex items-start p-2.5 bg-white border border-slate-200 rounded-xl hover:bg-slate-50 cursor-pointer transition text-xs space-x-3";
-                        div.innerHTML = `
-                            <input type="checkbox" name="selectedTrxCheck" value="${trx.id_transaksi}" onchange="updateRepayPreview()" class="mt-0.5 w-4 h-4 text-brand-600 rounded focus:ring-brand-500 border-slate-300">
-                            <div class="flex-grow">
-                                <div class="flex justify-between items-center font-bold text-slate-800">
-                                    <span>${trx.id_transaksi} <span class="text-[10px] text-slate-500 font-normal">(${trx.tanggal})</span></span>
-                                    <span class="text-rose-600 font-mono">Sisa: ${formatRp(trx.sisa_hutang)}</span>
-                                </div>
-                                <div class="text-[11px] text-slate-500 mt-0.5 flex justify-between">
-                                    <span>Kat: ${trx.kategori}</span>
-                                    <span class="truncate max-w-[180px] italic">${trx.keterangan || '-'}</span>
-                                </div>
-                            </div>
-                        `;
-                        checkboxesContainer.appendChild(div);
-                    });
-                }
+            let unp = localStore.filter(x => x.nama_karyawan === emp && x.sisa_hutang > 0)
+                                .sort((a, b) => new Date(a.tanggal) - new Date(b.tanggal));
+            
+            if (unp.length === 0) {
+                checkboxesContainer.innerHTML = '<p class="text-xs text-slate-400 italic">Tidak ada transaksi yang belum lunas untuk Sugi Puswanto.</p>';
             } else {
-                checkboxesContainer.innerHTML = '<p class="text-xs text-slate-400 italic">Pilih pemberi talangan terlebih dahulu.</p>';
+                unp.forEach(trx => {
+                    let div = document.createElement('label');
+                    div.className = "flex items-start p-2.5 bg-white border border-slate-200 rounded-xl hover:bg-slate-50 cursor-pointer transition text-xs space-x-3";
+                    div.innerHTML = `
+                        <input type="checkbox" name="selectedTrxCheck" value="${trx.id_transaksi}" onchange="updateRepayPreview()" class="mt-0.5 w-4 h-4 text-brand-600 rounded focus:ring-brand-500 border-slate-300">
+                        <div class="flex-grow">
+                            <div class="flex justify-between items-center font-bold text-slate-800">
+                                <span>${trx.id_transaksi} <span class="text-[10px] text-slate-500 font-normal">(${trx.tanggal})</span></span>
+                                <span class="text-rose-600 font-mono">Sisa: ${formatRp(trx.sisa_hutang)}</span>
+                            </div>
+                            <div class="text-[11px] text-slate-500 mt-0.5 flex justify-between">
+                                <span>Kat: ${trx.kategori}</span>
+                                <span class="truncate max-w-[180px] italic">${trx.keterangan || '-'}</span>
+                            </div>
+                        </div>
+                    `;
+                    checkboxesContainer.appendChild(div);
+                });
             }
 
             let lblSelectAll = document.getElementById('lblSelectAllText');
@@ -1118,9 +1139,6 @@
 
         function applySelectedTotalToNominal() {
             let checkedBoxes = document.querySelectorAll('input[name="selectedTrxCheck"]:checked');
-            let emp = document.getElementById('repayEmployee').value;
-            if (!emp) return;
-
             let selectedIds = Array.from(checkedBoxes).map(cb => cb.value);
             let totalSelected = localStore
                 .filter(x => selectedIds.includes(x.id_transaksi))
@@ -1132,7 +1150,7 @@
         }
 
         function updateRepayPreview() {
-            let emp = document.getElementById('repayEmployee').value;
+            let emp = "Sugi Puswanto";
             let payNominal = parseRawNumber(document.getElementById('repayNominal').value);
             let mode = document.querySelector('input[name="repayMode"]:checked').value;
 
@@ -1141,21 +1159,14 @@
             let containerApplyBtn = document.getElementById('containerApplySelectedTotal');
             let lblSelectedTotalAmount = document.getElementById('lblSelectedTotalAmount');
 
-            if (!emp) {
-                previewList.innerHTML = '<p class="text-slate-400 italic">Pilih pemberi talangan terlebih dahulu.</p>';
-                lblTotalAvail.innerText = "Sisa Hutang Pemberi Talangan: Rp 0";
-                if (containerApplyBtn) containerApplyBtn.classList.add('hidden');
-                return;
-            }
-
             let employeeTrxs = localStore.filter(x => x.nama_karyawan === emp && x.sisa_hutang > 0)
                                         .sort((a,b) => new Date(a.tanggal) - new Date(b.tanggal));
 
             let totalDebt = employeeTrxs.reduce((sum, item) => sum + item.sisa_hutang, 0);
-            lblTotalAvail.innerText = `Sisa Hutang ${emp}: ${formatRp(totalDebt)}`;
+            lblTotalAvail.innerText = `Sisa Hutang Kepada ${emp}: ${formatRp(totalDebt)}`;
 
             if (employeeTrxs.length === 0) {
-                previewList.innerHTML = '<p class="text-emerald-600 font-semibold"><i class="fa-solid fa-circle-check"></i> Pemberi talangan ini tidak memiliki outstanding hutang talangan!</p>';
+                previewList.innerHTML = '<p class="text-emerald-600 font-semibold"><i class="fa-solid fa-circle-check"></i> Pembayaran Kepada ini tidak memiliki outstanding hutang talangan!</p>';
                 if (containerApplyBtn) containerApplyBtn.classList.add('hidden');
                 return;
             }
@@ -1194,7 +1205,7 @@
                 });
 
                 if (remainingPay > 0) {
-                    html += `<p class="text-rose-600 font-bold mt-1"><i class="fa-solid fa-triangle-exclamation"></i> Kelebihan Pembayaran: ${formatRp(remainingPay)} (Melebihi total sisa hutang pemberi talangan!)</p>`;
+                    html += `<p class="text-rose-600 font-bold mt-1"><i class="fa-solid fa-triangle-exclamation"></i> Kelebihan Pembayaran: ${formatRp(remainingPay)} (Melebihi total sisa hutang Pembayaran Kepada!)</p>`;
                 }
             } else {
                 let checkedBoxes = document.querySelectorAll('input[name="selectedTrxCheck"]:checked');
@@ -1253,14 +1264,14 @@
         function handleRepayFormSubmit(e) {
             e.preventDefault();
 
-            let emp = document.getElementById('repayEmployee').value;
+            let emp = "Sugi Puswanto";
             let date = document.getElementById('repayDate').value;
             let nom = parseRawNumber(document.getElementById('repayNominal').value);
             let mode = document.querySelector('input[name="repayMode"]:checked').value;
             let note = document.getElementById('repayNote').value.trim();
 
-            if (!emp || nom <= 0) {
-                showAlert('Form Tidak Lengkap', 'Pilih pemberi talangan dan masukkan nominal pembayaran valid.', false);
+            if (nom <= 0) {
+                showAlert('Form Tidak Lengkap', 'Masukkan nominal pembayaran valid.', false);
                 return;
             }
 
@@ -1294,7 +1305,7 @@
 
             document.getElementById('confirmSummaryBox').innerHTML = `
                 <p><b>Tgl Pembayaran:</b> ${date}</p>
-                <p><b>Pemberi Talangan:</b> ${emp}</p>
+                <p><b>Pembayaran Kepada:</b> ${emp}</p>
                 <p><b>Mode Alokasi:</b> ${modeDesc}</p>
                 <p><b>Nominal Pembayaran:</b> <span class="text-emerald-700 font-bold">${formatRp(nom)}</span></p>
                 <p><b>Keterangan/Ref:</b> ${note}</p>
@@ -1377,14 +1388,10 @@
         }
 
         function renderPaymentHistory() {
-            let filterEmp = document.getElementById('historyFilterEmployee') ? document.getElementById('historyFilterEmployee').value : 'ALL';
             let tbody = document.getElementById('paymentHistoryTableBody');
             if (!tbody) return;
 
             let filtered = paymentHistoryStore;
-            if (filterEmp !== 'ALL') {
-                filtered = filtered.filter(x => x.nama_karyawan === filterEmp);
-            }
 
             tbody.innerHTML = '';
             if (filtered.length === 0) {
@@ -1424,7 +1431,7 @@
             document.getElementById('kpiTotalTrxCount').innerText = data.length;
             document.getElementById('kpiTotalDiganti').innerText = formatRp(totalDiganti);
             document.getElementById('kpiSisaHutang').innerText = formatRp(sisaHutang);
-            document.getElementById('kpiUnpaidCount').innerText = `${unpaidCount} Belum Lunas`;
+            document.getElementById('kpiUnpaidCount').innerText = `${unpaidCount} Belum di Ganti`;
             document.getElementById('kpiRatioPercent').innerText = `${ratio}%`;
             document.getElementById('kpiRatioBar').style.width = `${ratio}%`;
 
@@ -1503,11 +1510,11 @@
                 let tr = document.createElement('tr');
                 tr.className = "border-b border-slate-100 hover:bg-slate-50 transition";
                 tr.innerHTML = `
-                    <td class="p-2 font-medium">${monthNames[m]}</td>
-                    <td class="p-2 text-right font-mono text-slate-500">${formatRp(saldoAwal)}</td>
-                    <td class="p-2 text-right font-mono font-bold text-rose-600">+ ${formatRp(mutasiTambah)}</td>
-                    <td class="p-2 text-right font-mono font-bold text-emerald-600">- ${formatRp(mutasiKurang)}</td>
-                    <td class="p-2 text-right font-mono font-extrabold text-slate-800">${formatRp(saldoAkhir)}</td>
+                    <td class="py-2 px-2.5 font-medium whitespace-nowrap">${monthNames[m]}</td>
+                    <td class="py-2 px-2.5 text-right font-mono text-slate-500 whitespace-nowrap">${formatRp(saldoAwal)}</td>
+                    <td class="py-2 px-2.5 text-right font-mono font-bold text-rose-600 whitespace-nowrap">+ ${formatRp(mutasiTambah)}</td>
+                    <td class="py-2 px-2.5 text-right font-mono font-bold text-emerald-600 whitespace-nowrap">- ${formatRp(mutasiKurang)}</td>
+                    <td class="py-2 px-2.5 text-right font-mono font-extrabold text-slate-800 whitespace-nowrap">${formatRp(saldoAkhir)}</td>
                 `;
                 tbodySummary.appendChild(tr);
             }
@@ -1586,13 +1593,200 @@
                     let tr = document.createElement('tr');
                     tr.className = "border-b border-slate-100 hover:bg-slate-50";
                     tr.innerHTML = `
-                        <td class="p-2 font-mono font-bold text-slate-800">${date}</td>
-                        <td class="p-2 text-right font-mono font-bold text-rose-600">${dantal > 0 ? '+ ' + formatRp(dantal) : '-'}</td>
-                        <td class="p-2 text-right font-mono font-bold text-emerald-600">${ganti > 0 ? '- ' + formatRp(ganti) : '-'}</td>
+                        <td class="py-2 px-2.5 font-mono font-bold text-slate-800 whitespace-nowrap">${date}</td>
+                        <td class="py-2 px-2.5 text-right font-mono font-bold text-rose-600 whitespace-nowrap">${dantal > 0 ? '+ ' + formatRp(dantal) : '-'}</td>
+                        <td class="py-2 px-2.5 text-right font-mono font-bold text-emerald-600 whitespace-nowrap">${ganti > 0 ? '- ' + formatRp(ganti) : '-'}</td>
                     `;
                     tbodyCurr.appendChild(tr);
                 });
             }
+
+            renderDashboardDetailTransactions(data);
+        }
+
+        function getFilteredDashboardDetailTransactions(sourceData = null) {
+            let selectedEmp = document.getElementById('dashFilterEmployee')?.value || 'ALL';
+            let baseData = Array.isArray(sourceData)
+                ? sourceData
+                : (selectedEmp !== 'ALL'
+                    ? localStore.filter(x => x.nama_karyawan === selectedEmp)
+                    : localStore);
+
+            let startDate = document.getElementById('dashDetailStartDate')?.value || '';
+            let endDate = document.getElementById('dashDetailEndDate')?.value || '';
+
+            return baseData
+                .filter(item => {
+                    if (startDate && item.tanggal < startDate) return false;
+                    if (endDate && item.tanggal > endDate) return false;
+                    return true;
+                })
+                .sort((a, b) => {
+                    let dateA = a.tanggal || '';
+                    let dateB = b.tanggal || '';
+                    if (dateA > dateB) return -1;
+                    if (dateA < dateB) return 1;
+                    return (b.id_transaksi || '').localeCompare(a.id_transaksi || '');
+                });
+        }
+
+        function renderDashboardDetailTransactions(sourceData = null) {
+            let tbody = document.getElementById('dashDetailTableBody');
+            if (!tbody) return;
+
+            let filtered = getFilteredDashboardDetailTransactions(sourceData);
+            tbody.innerHTML = '';
+
+            if (filtered.length === 0) {
+                tbody.innerHTML = `<tr><td colspan="9" class="py-5 text-center text-slate-400 italic">Tidak ada transaksi pada rentang tanggal tersebut.</td></tr>`;
+            } else {
+                filtered.forEach(item => {
+                    let rawStatus = item.status_pembayaran || 'Belum';
+                    let statusLabel = rawStatus === 'Belum' ? 'Belum di Ganti' : rawStatus;
+                    let badgeClass = rawStatus === 'Lunas'
+                        ? 'bg-emerald-100 text-emerald-800 border-emerald-200'
+                        : (rawStatus === 'Sebagian'
+                            ? 'bg-amber-100 text-amber-800 border-amber-200'
+                            : 'bg-rose-100 text-rose-800 border-rose-200');
+
+                    let tr = document.createElement('tr');
+                    tr.className = "border-b border-slate-100 hover:bg-slate-50 transition";
+                    tr.innerHTML = `
+                        <td class="py-2 px-2.5 font-mono font-bold text-slate-900 whitespace-nowrap">${item.id_transaksi || '-'}</td>
+                        <td class="py-2 px-2.5 whitespace-nowrap">${item.tanggal || '-'}</td>
+                        <td class="py-2 px-2.5 font-semibold text-slate-800 whitespace-nowrap">${item.nama_karyawan || '-'}</td>
+                        <td class="py-2 px-2.5 whitespace-nowrap"><span class="bg-slate-100 px-2 py-0.5 rounded text-slate-700">${item.kategori || '-'}</span></td>
+                        <td class="py-2 px-2.5 text-slate-600 max-w-xs truncate" title="${item.keterangan || ''}">${item.keterangan || '-'}</td>
+                        <td class="py-2 px-2.5 text-right font-mono font-bold whitespace-nowrap">${formatRp(item.nominal)}</td>
+                        <td class="py-2 px-2.5 text-right font-mono font-bold text-emerald-600 whitespace-nowrap">${formatRp(item.nominal_diganti)}</td>
+                        <td class="py-2 px-2.5 text-right font-mono font-bold text-rose-600 whitespace-nowrap">${formatRp(item.sisa_hutang)}</td>
+                        <td class="py-2 px-2.5 text-center whitespace-nowrap">
+                            <span class="px-2 py-0.5 rounded-full text-[10px] font-extrabold border ${badgeClass}">${statusLabel}</span>
+                        </td>
+                    `;
+                    tbody.appendChild(tr);
+                });
+            }
+
+            let totalNominal = filtered.reduce((s, x) => s + (Number(x.nominal) || 0), 0);
+            let totalPaid = filtered.reduce((s, x) => s + (Number(x.nominal_diganti) || 0), 0);
+            let totalBalance = filtered.reduce((s, x) => s + (Number(x.sisa_hutang) || 0), 0);
+
+            document.getElementById('dashDetailCount').innerText = filtered.length;
+            document.getElementById('dashDetailTotalNominal').innerText = formatRp(totalNominal);
+            document.getElementById('dashDetailTotalPaid').innerText = formatRp(totalPaid);
+            document.getElementById('dashDetailTotalBalance').innerText = formatRp(totalBalance);
+        }
+
+        function resetDashboardDetailDates() {
+            let startEl = document.getElementById('dashDetailStartDate');
+            let endEl = document.getElementById('dashDetailEndDate');
+            if (startEl) startEl.value = '';
+            if (endEl) endEl.value = '';
+            renderDashboardDetailTransactions();
+        }
+
+        function downloadDashboardDetailPDF() {
+            let filtered = getFilteredDashboardDetailTransactions();
+            if (filtered.length === 0) {
+                showAlert('Data Kosong', 'Tidak ada transaksi pada rentang tanggal yang dipilih untuk diunduh sebagai PDF.', false);
+                return;
+            }
+
+            let emp = document.getElementById('dashFilterEmployee')?.value || 'ALL';
+            let startDate = document.getElementById('dashDetailStartDate')?.value || 'Awal';
+            let endDate = document.getElementById('dashDetailEndDate')?.value || 'Akhir';
+
+            let totalNominal = filtered.reduce((s, x) => s + (Number(x.nominal) || 0), 0);
+            let totalPaid = filtered.reduce((s, x) => s + (Number(x.nominal_diganti) || 0), 0);
+            let totalBalance = filtered.reduce((s, x) => s + (Number(x.sisa_hutang) || 0), 0);
+
+            let rowsHtml = filtered.map((item, idx) => `
+                <tr>
+                    <td style="text-align:center;">${idx + 1}</td>
+                    <td style="font-family:monospace;">${item.id_transaksi || '-'}</td>
+                    <td>${item.tanggal || '-'}</td>
+                    <td>${item.nama_karyawan || '-'}</td>
+                    <td>${item.kategori || '-'}</td>
+                    <td>${item.keterangan || '-'}</td>
+                    <td style="text-align:right;font-family:monospace;">${formatRp(item.nominal)}</td>
+                    <td style="text-align:right;font-family:monospace;color:#059669;">${formatRp(item.nominal_diganti)}</td>
+                    <td style="text-align:right;font-family:monospace;color:#dc2626;">${formatRp(item.sisa_hutang)}</td>
+                    <td style="text-align:center;">${item.status_pembayaran === 'Belum' ? 'Belum di Ganti' : (item.status_pembayaran || 'Belum di Ganti')}</td>
+                </tr>
+            `).join('');
+
+            let printWin = window.open('', '_blank');
+            if (!printWin) {
+                showAlert('Pop-up Diblokir', 'Izinkan pop-up pada browser untuk membuka pratinjau & menyimpan PDF.', false);
+                return;
+            }
+
+            printWin.document.write(`
+                <!DOCTYPE html>
+                <html lang="id">
+                <head>
+                    <meta charset="UTF-8">
+                    <title>Detail Transaksi Talangan (${startDate} s/d ${endDate})</title>
+                    <style>
+                        body { font-family: Arial, sans-serif; color: #0f172a; margin: 24px; font-size: 11px; }
+                        h1 { font-size: 16px; margin: 0 0 4px 0; }
+                        .meta { color: #475569; font-size: 11px; margin-bottom: 14px; }
+                        table { width: 100%; border-collapse: collapse; margin-top: 8px; }
+                        th, td { border: 1px solid #cbd5e1; padding: 6px 8px; vertical-align: top; }
+                        th { background: #f1f5f9; text-align: left; font-size: 10px; text-transform: uppercase; }
+                        tr.total td { background: #f8fafc; font-weight: bold; }
+                        @media print {
+                            .no-print { display: none; }
+                            body { margin: 10px; }
+                        }
+                    </style>
+                </head>
+                <body>
+                    <div class="no-print" style="margin-bottom:12px;">
+                        <button onclick="window.print()" style="padding:8px 14px;background:#16a34a;color:#fff;border:none;border-radius:6px;font-weight:bold;cursor:pointer;">Cetak / Simpan sebagai PDF</button>
+                    </div>
+                    <h1>Laporan Detail Transaksi — Talangan Biaya oleh Pak Sugi</h1>
+                    <div class="meta">
+                        Periode: <b>${startDate}</b> s/d <b>${endDate}</b> &nbsp;|&nbsp;
+                        Pembayaran Kepada: <b>${emp === 'ALL' ? 'Semua' : emp}</b> &nbsp;|&nbsp;
+                        Jumlah Data: <b>${filtered.length} transaksi</b>
+                    </div>
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>No</th>
+                                <th>ID Trx</th>
+                                <th>Tanggal</th>
+                                <th>Pembayaran Kepada</th>
+                                <th>Kategori</th>
+                                <th>Keterangan</th>
+                                <th style="text-align:right;">Nominal</th>
+                                <th style="text-align:right;">Diganti</th>
+                                <th style="text-align:right;">Sisa Hutang</th>
+                                <th style="text-align:center;">Status</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            ${rowsHtml}
+                            <tr class="total">
+                                <td colspan="6" style="text-align:right;">TOTAL</td>
+                                <td style="text-align:right;font-family:monospace;">${formatRp(totalNominal)}</td>
+                                <td style="text-align:right;font-family:monospace;color:#059669;">${formatRp(totalPaid)}</td>
+                                <td style="text-align:right;font-family:monospace;color:#dc2626;">${formatRp(totalBalance)}</td>
+                                <td></td>
+                            </tr>
+                        </tbody>
+                    </table>
+                    <script>
+                        window.onload = function() {
+                            setTimeout(function() { window.print(); }, 250);
+                        };
+                    <\/script>
+                </body>
+                </html>
+            `);
+            printWin.document.close();
         }
 
         function renderReportTable() {
@@ -1643,13 +1837,15 @@
             tbody.innerHTML = '';
 
             if (filtered.length === 0) {
-                tbody.innerHTML = `<tr><td colspan="11" class="text-center py-6 text-slate-400 font-normal">Tidak ada transaksi dantal yang sesuai filter.</td></tr>`;
+                tbody.innerHTML = `<tr><td colspan="11" class="text-center py-6 text-slate-400 font-normal">Tidak ada transaksi talangan yang sesuai filter.</td></tr>`;
             } else {
                 filtered.forEach(item => {
+                    let rawStatus = item.status_pembayaran || 'Belum';
+                    let statusLabel = rawStatus === 'Belum' ? 'Belum di Ganti' : rawStatus;
                     let statusBadgeClass = "";
-                    if (item.status_pembayaran === "Lunas") {
+                    if (rawStatus === "Lunas") {
                         statusBadgeClass = "bg-emerald-100 text-emerald-800 border-emerald-200";
-                    } else if (item.status_pembayaran === "Sebagian") {
+                    } else if (rawStatus === "Sebagian") {
                         statusBadgeClass = "bg-amber-100 text-amber-800 border-amber-200";
                     } else {
                         statusBadgeClass = "bg-rose-100 text-rose-800 border-rose-200";
@@ -1713,7 +1909,7 @@
                         <td class="py-3 px-3 whitespace-nowrap text-slate-500">${item.tanggal_diganti}</td>
                         <td class="py-3 px-3 text-center whitespace-nowrap">
                             <span class="px-2.5 py-1 rounded-full text-[10px] font-extrabold border ${statusBadgeClass}">
-                                ${item.status_pembayaran}
+                                ${statusLabel}
                             </span>
                         </td>
                         <td class="py-3 px-3 text-center whitespace-nowrap">${fileBadgesHtml}</td>
@@ -1742,7 +1938,6 @@
 
         function quickPayFromTable(employeeName, trxId) {
             switchTab('tabFormPenggantian');
-            document.getElementById('repayEmployee').value = employeeName;
             onRepayEmployeeChange();
 
             let radioSpec = document.querySelector('input[name="repayMode"][value="SPECIFIC"]');
@@ -1779,7 +1974,6 @@
             document.getElementById('editExpNominal').value = (Number(trx.nominal) || 0).toLocaleString('id-ID');
             document.getElementById('editExpNote').value = trx.keterangan || '';
 
-            // Salin file yang sudah ada (baik URL maupun base64)
             editUploadedFilesArray = Array.isArray(trx.files) ? JSON.parse(JSON.stringify(trx.files)) : [];
             renderEditReceiptPreviews();
 
@@ -1879,7 +2073,7 @@
             document.getElementById('confirmSummaryBox').innerHTML = `
                 <p><b>ID Transaksi:</b> ${pendingEditPayload.id_transaksi}</p>
                 <p><b>Tanggal:</b> ${pendingEditPayload.tanggal}</p>
-                <p><b>Pemberi Talangan:</b> ${pendingEditPayload.nama_karyawan}</p>
+                <p><b>Pembayaran Kepada:</b> ${pendingEditPayload.nama_karyawan}</p>
                 <p><b>Kategori:</b> ${pendingEditPayload.kategori}</p>
                 <p><b>Nominal Baru:</b> <span class="text-blue-700 font-bold">${formatRp(pendingEditPayload.nominal)}</span></p>
                 <p><b>Keterangan:</b> ${pendingEditPayload.keterangan}</p>
@@ -1894,7 +2088,6 @@
 
             showAlert('Menyimpan Perubahan', 'Memperbarui data transaksi & lampiran bukti...', true, true);
 
-            // Update data di penyimpanan lokal
             let trx = localStore.find(x => x.id_transaksi === payload.id_transaksi);
             if (trx) {
                 trx.tanggal = payload.tanggal;
@@ -1941,7 +2134,7 @@
             document.getElementById('confirmSummaryBox').innerHTML = `
                 <p><b>ID Transaksi:</b> ${trx.id_transaksi}</p>
                 <p><b>Tanggal:</b> ${trx.tanggal}</p>
-                <p><b>Pemberi Talangan:</b> ${trx.nama_karyawan}</p>
+                <p><b>Pembayaran Kepada:</b> ${trx.nama_karyawan}</p>
                 <p><b>Kategori:</b> ${trx.kategori}</p>
                 <p><b>Nominal:</b> <span class="text-rose-600 font-bold">${formatRp(trx.nominal)}</span></p>
                 <p><b>Keterangan:</b> ${trx.keterangan || '-'}</p>
