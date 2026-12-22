@@ -583,7 +583,14 @@
                     </div>
                     <div>
                         <label class="block font-semibold uppercase tracking-wider text-slate-700 mb-1">Pembayaran Kepada *</label>
-                        <input type="text" id="editExpEmployee" required class="w-full px-3 py-2 rounded-xl custom-input">
+                        <select id="editExpEmployee" onchange="handleEditEmployeeChange(this)" required class="w-full px-3 py-2 rounded-xl custom-input">
+                            <option value="">-- Pilih Pembayaran Kepada --</option>
+                            <option value="Lainnya">Lainnya (Input Manual)...</option>
+                        </select>
+                    </div>
+                    <div id="containerEditManualEmployee" class="hidden">
+                        <label class="block font-semibold uppercase tracking-wider text-slate-700 mb-1">Pembayaran Kepada Baru *</label>
+                        <input type="text" id="editManualEmployeeInput" placeholder="Ketik Pembayaran Kepada" class="w-full px-3 py-2 rounded-xl custom-input">
                     </div>
                     <div>
                         <label class="block font-semibold uppercase tracking-wider text-slate-700 mb-1">Nominal Biaya (Rp) *</label>
@@ -642,6 +649,16 @@
         // =========================================================================
         const GOOGLE_SCRIPT_URL = "https://script.google.com/macros/s/AKfycbweWSSEH5XDIKs_wWDoRPrMgfUGoNooI0RgvN6EjVH9G7y92XP45_2Rm3xYjH2GaOHR/exec"; 
         // =========================================================================
+
+        // Daftar default "Pembayaran Kepada" yang selalu tersedia di dropdown & filter
+        const DEFAULT_PAYEES = [
+            "Sugi Puswanto",
+            "PERCETAKAN SAE",
+            "PUNYAIZIN",
+            "BAKMI GOLEK SENTUL",
+            "RM SAGITA BOGOR REST AREA 38",
+            "RM BUNUT"
+        ];
 
         let localStore = JSON.parse(localStorage.getItem('DANTAL_LOCAL_DATA') || '[]');
         let paymentHistoryStore = JSON.parse(localStorage.getItem('DANTAL_PAYMENT_HISTORY') || '[]');
@@ -1018,8 +1035,38 @@
         }
 
         function populateEmployeeDropdowns() {
-            let employees = Array.from(new Set(localStore.map(x => x.nama_karyawan))).filter(Boolean);
+            let storeEmployees = localStore.map(x => x.nama_karyawan).filter(Boolean);
+            let employees = Array.from(new Set([...DEFAULT_PAYEES, ...storeEmployees]));
 
+            // 1. Dropdown Form Input "Pembayaran Kepada"
+            let expSel = document.getElementById('expEmployee');
+            if (expSel) {
+                let currentExpVal = expSel.value;
+                expSel.innerHTML = '<option value="">-- Pilih Pembayaran Kepada --</option>';
+                employees.forEach(emp => {
+                    expSel.innerHTML += `<option value="${emp}">${emp}</option>`;
+                });
+                expSel.innerHTML += '<option value="Lainnya">Lainnya (Input Manual)...</option>';
+                if (currentExpVal && Array.from(expSel.options).some(o => o.value === currentExpVal)) {
+                    expSel.value = currentExpVal;
+                }
+            }
+
+            // 2. Dropdown Edit Modal "Pembayaran Kepada"
+            let editSel = document.getElementById('editExpEmployee');
+            if (editSel) {
+                let currentEditVal = editSel.value;
+                editSel.innerHTML = '<option value="">-- Pilih Pembayaran Kepada --</option>';
+                employees.forEach(emp => {
+                    editSel.innerHTML += `<option value="${emp}">${emp}</option>`;
+                });
+                editSel.innerHTML += '<option value="Lainnya">Lainnya (Input Manual)...</option>';
+                if (currentEditVal && Array.from(editSel.options).some(o => o.value === currentEditVal)) {
+                    editSel.value = currentEditVal;
+                }
+            }
+
+            // 3. Filter Dashboard
             let dashSel = document.getElementById('dashFilterEmployee');
             let currentDashVal = dashSel.value;
             dashSel.innerHTML = '<option value="ALL">Semua Pembayaran Kepada</option>';
@@ -1028,6 +1075,7 @@
             });
             if(employees.includes(currentDashVal)) dashSel.value = currentDashVal;
 
+            // 4. Filter Laporan
             let repSel = document.getElementById('reportFilterEmployee');
             let currentRepVal = repSel.value;
             repSel.innerHTML = '<option value="ALL">Semua Pembayaran Kepada</option>';
@@ -1962,14 +2010,49 @@
         // ==========================================
         // FITUR EDIT TRANSAKSI & LAMPIRAN BUKTI
         // ==========================================
+        function handleEditEmployeeChange(select) {
+            let manualDiv = document.getElementById('containerEditManualEmployee');
+            let manualInput = document.getElementById('editManualEmployeeInput');
+            if (!manualDiv || !manualInput) return;
+
+            if (select.value === 'Lainnya') {
+                manualDiv.classList.remove('hidden');
+                manualInput.required = true;
+                manualInput.focus();
+            } else {
+                manualDiv.classList.add('hidden');
+                manualInput.required = false;
+                manualInput.value = '';
+            }
+        }
+
         function openEditModal(trxId) {
             let trx = localStore.find(x => x.id_transaksi === trxId);
             if (!trx) return;
 
+            populateEmployeeDropdowns();
+
             document.getElementById('editTrxId').value = trx.id_transaksi;
             document.getElementById('editModalTrxIdLabel').innerText = trx.id_transaksi;
             document.getElementById('editExpDate').value = trx.tanggal;
-            document.getElementById('editExpEmployee').value = trx.nama_karyawan;
+
+            let editSel = document.getElementById('editExpEmployee');
+            let manualDiv = document.getElementById('containerEditManualEmployee');
+            let manualInput = document.getElementById('editManualEmployeeInput');
+            let hasOption = Array.from(editSel.options).some(opt => opt.value === trx.nama_karyawan);
+
+            if (hasOption) {
+                editSel.value = trx.nama_karyawan;
+                manualDiv.classList.add('hidden');
+                manualInput.required = false;
+                manualInput.value = '';
+            } else {
+                editSel.value = 'Lainnya';
+                manualDiv.classList.remove('hidden');
+                manualInput.required = true;
+                manualInput.value = trx.nama_karyawan || '';
+            }
+
             document.getElementById('editExpCategory').value = trx.kategori;
             document.getElementById('editExpNominal').value = (Number(trx.nominal) || 0).toLocaleString('id-ID');
             document.getElementById('editExpNote').value = trx.keterangan || '';
@@ -2051,7 +2134,10 @@
 
             let trxId = document.getElementById('editTrxId').value;
             let newDate = document.getElementById('editExpDate').value;
-            let newEmp = document.getElementById('editExpEmployee').value.trim();
+            let editEmpSelect = document.getElementById('editExpEmployee').value;
+            let newEmp = editEmpSelect === 'Lainnya'
+                ? document.getElementById('editManualEmployeeInput').value.trim()
+                : editEmpSelect;
             let newCat = document.getElementById('editExpCategory').value;
             let newNom = parseRawNumber(document.getElementById('editExpNominal').value);
             let newNote = document.getElementById('editExpNote').value.trim();
