@@ -28,7 +28,7 @@
         h1, h2, h3, h4, h5, h6 { font-family: 'Poppins', sans-serif; }
         .custom-input { background-color: #f8fafc; border: 1.5px solid #cbd5e1; transition: all 0.2s ease; width: 100%; }
         .custom-input:focus { outline: none; border-color: #16a34a; box-shadow: 0 0 0 3px rgba(22, 163, 74, 0.15); background-color: #ffffff; }
-        .nav-tab.active { background-color: #16a34a; color: #ffffff; border-color: #16a34a; shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1); }
+        .nav-tab.active { background-color: #16a34a; color: #ffffff; border-color: #16a34a; box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1); }
         .custom-scrollbar::-webkit-scrollbar { width: 6px; height: 6px; }
         .custom-scrollbar::-webkit-scrollbar-track { background: #f1f5f9; }
         .custom-scrollbar::-webkit-scrollbar-thumb { background: #cbd5e1; border-radius: 4px; }
@@ -43,19 +43,9 @@
                     <i class="fa-solid fa-hand-holding-dollar text-lg"></i>
                 </div>
                 <div>
-                    <h1 class="font-heading font-bold text-xs sm:text-base text-slate-900 leading-tight">Hutang Lain2 — Talangan</h1>
-                    <p class="text-[10px] text-slate-500">Sistem Pencatatan & Penggantian Dantal</p>
+                    <h1 class="font-heading font-bold text-xs sm:text-base text-slate-900 leading-tight">Hutang Lain2 - Talangan Pengeluaran</h1>
+                    <p class="text-[10px] text-slate-500">Sistem Pencatatan & Penggantian Talangan</p>
                 </div>
-            </div>
-            <!-- Tombol Sinkronisasi & Setting dipindah ke Pojok Kanan Atas -->
-            <div class="flex items-center space-x-2">
-                <button type="button" onclick="fetchDataFromBackend(true)" class="px-3 py-1.5 rounded-xl bg-brand-50 hover:bg-brand-100 text-brand-700 text-xs font-semibold flex items-center space-x-1.5 cursor-pointer transition border border-brand-200 shadow-xs" title="Sinkronisasi Data Sekarang">
-                    <i class="fa-solid fa-rotate" id="syncIcon"></i>
-                    <span class="hidden sm:inline">Sinkronisasi</span>
-                </button>
-                <button type="button" onclick="openSettingsModal()" class="w-9 h-9 rounded-xl bg-slate-100 hover:bg-slate-200 flex items-center justify-center text-slate-600 cursor-pointer transition" title="Pengaturan URL Web App">
-                    <i class="fa-solid fa-gear"></i>
-                </button>
             </div>
         </div>
         
@@ -94,7 +84,7 @@
                 <div class="flex items-center space-x-2">
                     <span class="text-xs text-slate-500 font-semibold"><i class="fa-solid fa-filter text-brand-600 mr-1"></i> Filter:</span>
                     <select id="dashFilterEmployee" onchange="renderDashboard()" class="text-xs py-2 px-3 rounded-xl border border-slate-300 font-medium bg-slate-50 focus:outline-none focus:border-brand-600">
-                        <option value="ALL">Semua Karyawan</option>
+                        <option value="ALL">Semua Pemberi Talangan</option>
                     </select>
                 </div>
             </div>
@@ -144,7 +134,7 @@
                 </div>
             </div>
 
-            <!-- Tabel Summary & Rincian Bulan Ini (Menggantikan Grafik) -->
+            <!-- Tabel Summary & Rincian Bulan Ini -->
             <div class="grid grid-cols-1 lg:grid-cols-2 gap-6 mt-6">
                 
                 <!-- Tabel 1: Summary Tahunan -->
@@ -163,7 +153,7 @@
                                 <tr class="bg-slate-100 text-slate-600 border-b border-slate-200 uppercase tracking-wider">
                                     <th class="p-2 font-bold">Bulan</th>
                                     <th class="p-2 font-bold text-right">Saldo Awal</th>
-                                    <th class="p-2 font-bold text-right text-rose-700">+ Mutasi Dantal</th>
+                                    <th class="p-2 font-bold text-right text-rose-700">+ Mutasi Talangan</th>
                                     <th class="p-2 font-bold text-right text-emerald-700">- Mutasi Ganti</th>
                                     <th class="p-2 font-bold text-right">Saldo Akhir</th>
                                 </tr>
@@ -190,7 +180,7 @@
                             <thead>
                                 <tr class="bg-slate-100 text-slate-600 border-b border-slate-200 uppercase tracking-wider">
                                     <th class="p-2 font-bold">Tanggal</th>
-                                    <th class="p-2 font-bold text-right text-rose-700">Total Dantal</th>
+                                    <th class="p-2 font-bold text-right text-rose-700">Total Talangan</th>
                                     <th class="p-2 font-bold text-right text-emerald-700">Total Diganti</th>
                                 </tr>
                             </thead>
@@ -292,8 +282,8 @@
                         <i class="fa-solid fa-money-bill-transfer"></i>
                         <span>Pengembalian Talangan</span>
                     </div>
-                    <h2 class="text-xl sm:text-2xl font-extrabold font-heading text-slate-900">Form Pembayaran Penggantian Dantal</h2>
-                    <p class="text-xs text-slate-500 mt-1">Gunakan form ini untuk mencatat pembayaran pelunasan Talangan karyawan.</p>
+                    <h2 class="text-xl sm:text-2xl font-extrabold font-heading text-slate-900">Form Pembayaran Penggantian Talangan</h2>
+                    <p class="text-xs text-slate-500 mt-1">Gunakan form ini untuk mencatat pembayaran pelunasan Talangan.</p>
                 </div>
 
                 <form id="repayForm" onsubmit="handleRepayFormSubmit(event)" class="space-y-4 text-xs sm:text-sm">
@@ -303,9 +293,9 @@
                     </div>
 
                     <div>
-                        <label class="block font-semibold uppercase tracking-wider text-slate-700 mb-1">Karyawan Penerima *</label>
+                        <label class="block font-semibold uppercase tracking-wider text-slate-700 mb-1">Pemberi Talangan *</label>
                         <select id="repayEmployee" onchange="onRepayEmployeeChange()" required class="w-full px-3.5 py-2.5 rounded-xl custom-input font-medium">
-                            <option value="">-- Pilih Karyawan --</option>
+                            <option value="">-- Pilih Pemberi Talangan --</option>
                         </select>
                     </div>
 
@@ -337,7 +327,7 @@
                             </button>
                         </div>
                         <div id="repayCheckboxesContainer" class="max-h-60 overflow-y-auto border border-slate-200 rounded-xl p-3 bg-slate-50/50 space-y-2 custom-scrollbar">
-                            <p class="text-xs text-slate-400 italic">Pilih karyawan terlebih dahulu.</p>
+                            <p class="text-xs text-slate-400 italic">Pilih pemberi talangan terlebih dahulu.</p>
                         </div>
                         <div id="containerApplySelectedTotal" class="hidden text-right">
                             <button type="button" onclick="applySelectedTotalToNominal()" class="text-[11px] font-semibold text-emerald-700 hover:text-emerald-800 bg-emerald-50 hover:bg-emerald-100 px-2.5 py-1 rounded-lg border border-emerald-200 transition">
@@ -353,16 +343,16 @@
 
                     <div>
                         <label class="block font-semibold uppercase tracking-wider text-slate-700 mb-1">Keterangan / Nomor Referensi *</label>
-                        <input type="text" id="repayNote" required placeholder="Contoh: Transfer BCA Ref 882199 / Pelunasan Dantal Januari" class="w-full px-3.5 py-2.5 rounded-xl custom-input">
+                        <input type="text" id="repayNote" required placeholder="Contoh: Transfer BCA Ref 882199 / Pelunasan Talangan Januari" class="w-full px-3.5 py-2.5 rounded-xl custom-input">
                     </div>
 
                     <div class="bg-slate-50 border border-slate-200 rounded-xl p-4 space-y-2">
                         <h4 class="font-bold text-xs uppercase tracking-wider text-slate-700 flex items-center justify-between">
                             <span>Simulasi Alokasi Penggantian</span>
-                            <span id="repayTotalAvailable" class="text-brand-700">Sisa Hutang Karyawan: Rp 0</span>
+                            <span id="repayTotalAvailable" class="text-brand-700">Sisa Hutang Pemberi Talangan: Rp 0</span>
                         </h4>
                         <div id="repayPreviewList" class="text-xs text-slate-600 space-y-1.5 max-h-40 overflow-y-auto">
-                            <p class="text-slate-400 italic">Pilih karyawan & masukkan nominal untuk melihat simulasi alokasi pembayaran.</p>
+                            <p class="text-slate-400 italic">Pilih pemberi talangan & masukkan nominal untuk melihat simulasi alokasi pembayaran.</p>
                         </div>
                     </div>
 
@@ -382,11 +372,11 @@
                         <h3 class="font-heading font-bold text-base text-slate-900 flex items-center">
                             <i class="fa-solid fa-clock-rotate-left text-brand-600 mr-2"></i> History Pembayaran Penggantian & Cicilan
                         </h3>
-                        <p class="text-xs text-slate-500">Catatan histori riwayat pembayaran penggantian dantal yang pernah dilakukan.</p>
+                        <p class="text-xs text-slate-500">Catatan histori riwayat pembayaran penggantian talangan yang pernah dilakukan.</p>
                     </div>
                     <div>
                         <select id="historyFilterEmployee" onchange="renderPaymentHistory()" class="text-xs py-1.5 px-3 rounded-xl border border-slate-300 font-medium bg-slate-50">
-                            <option value="ALL">Semua Karyawan</option>
+                            <option value="ALL">Semua Pemberi Talangan</option>
                         </select>
                     </div>
                 </div>
@@ -396,7 +386,7 @@
                         <thead>
                             <tr class="bg-slate-100 text-slate-700 font-bold uppercase tracking-wider border-b border-slate-200">
                                 <th class="py-3 px-3">Tanggal Bayar</th>
-                                <th class="py-3 px-3">Karyawan</th>
+                                <th class="py-3 px-3">Pemberi Talangan</th>
                                 <th class="py-3 px-3">Mode</th>
                                 <th class="py-3 px-3 text-right">Nominal Bayar</th>
                                 <th class="py-3 px-3">Keterangan / Referensi</th>
@@ -415,7 +405,7 @@
             <div class="bg-white rounded-2xl p-5 shadow-sm border border-slate-200 space-y-4">
                 <div class="flex flex-col lg:flex-row lg:items-center justify-between gap-4 border-b border-slate-100 pb-4">
                     <div>
-                        <h2 class="font-heading font-bold text-lg sm:text-xl text-slate-900 leading-tight">Laporan & Detail Transaksi Dantal</h2>
+                        <h2 class="font-heading font-bold text-lg sm:text-xl text-slate-900 leading-tight">Laporan & Detail Transaksi Talangan</h2>
                         <p class="text-xs text-slate-500">Tabel histori lengkap pencatatan & status pelunasan Talangan.</p>
                     </div>
                 </div>
@@ -424,7 +414,7 @@
                 <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-3">
                     <div class="relative lg:col-span-2">
                         <i class="fa-solid fa-magnifying-glass absolute left-3.5 top-3 text-slate-400 text-xs"></i>
-                        <input type="text" id="reportSearch" oninput="renderReportTable()" placeholder="Cari ID, Karyawan, Kategori, Keterangan..." class="w-full pl-9 pr-3 py-2 rounded-xl custom-input text-xs">
+                        <input type="text" id="reportSearch" oninput="renderReportTable()" placeholder="Cari ID, Pemberi Talangan, Kategori, Keterangan..." class="w-full pl-9 pr-3 py-2 rounded-xl custom-input text-xs">
                     </div>
                     
                     <div class="relative">
@@ -448,7 +438,7 @@
                     
                     <div class="lg:col-span-5">
                          <select id="reportFilterEmployee" onchange="renderReportTable()" class="w-full sm:w-1/3 px-3 py-2 rounded-xl custom-input text-xs font-medium">
-                            <option value="ALL">Semua Karyawan</option>
+                            <option value="ALL">Semua Pemberi Talangan</option>
                         </select>
                     </div>
                 </div>
@@ -459,7 +449,7 @@
                             <tr class="bg-slate-100 text-slate-700 font-bold uppercase tracking-wider border-b border-slate-200">
                                 <th class="py-3 px-3">ID Trx</th>
                                 <th class="py-3 px-3">Tanggal</th>
-                                <th class="py-3 px-3">Karyawan</th>
+                                <th class="py-3 px-3">Pemberi Talangan</th>
                                 <th class="py-3 px-3">Kategori</th>
                                 <th class="py-3 px-3 text-right">Nominal</th>
                                 <th class="py-3 px-3 text-right">Diganti</th>
@@ -509,26 +499,78 @@
             </div>
         </div>
 
-        <!-- Modal Settings Google Web App URL -->
-        <div id="settingsModal" class="hidden fixed inset-0 z-50 bg-black/70 backdrop-blur-sm flex items-center justify-center p-4">
-            <div class="bg-white rounded-2xl max-w-md w-full p-6 space-y-4 shadow-2xl border border-slate-100">
-                <div class="flex items-center space-x-3 text-slate-800">
-                    <div class="w-10 h-10 rounded-xl bg-slate-100 flex items-center justify-center text-lg text-slate-700">
-                        <i class="fa-solid fa-gear"></i>
+        <!-- Modal Edit Transaksi & Lampiran -->
+        <div id="editModal" class="hidden fixed inset-0 z-50 bg-black/70 backdrop-blur-sm flex items-center justify-center p-4 overflow-y-auto">
+            <div class="bg-white rounded-2xl max-w-lg w-full p-6 space-y-4 shadow-2xl border border-slate-100 my-8">
+                <div class="flex items-center justify-between border-b border-slate-100 pb-3">
+                    <div class="flex items-center space-x-3 text-blue-600">
+                        <div class="w-10 h-10 rounded-xl bg-blue-50 flex items-center justify-center text-lg">
+                            <i class="fa-solid fa-pen-to-square"></i>
+                        </div>
+                        <div>
+                            <h3 class="font-bold text-slate-900 text-sm sm:text-base">Edit Transaksi Talangan</h3>
+                            <p id="editModalTrxIdLabel" class="text-xs text-slate-500 font-mono font-semibold">TRX-000000</p>
+                        </div>
+                    </div>
+                    <button type="button" onclick="closeEditModal()" class="text-slate-400 hover:text-slate-600 text-lg cursor-pointer">
+                        <i class="fa-solid fa-xmark"></i>
+                    </button>
+                </div>
+
+                <form id="editExpenseForm" onsubmit="handleEditFormSubmit(event)" class="space-y-3 text-xs">
+                    <input type="hidden" id="editTrxId">
+                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                        <div>
+                            <label class="block font-semibold uppercase tracking-wider text-slate-700 mb-1">Tanggal *</label>
+                            <input type="date" id="editExpDate" required class="w-full px-3 py-2 rounded-xl custom-input">
+                        </div>
+                        <div>
+                            <label class="block font-semibold uppercase tracking-wider text-slate-700 mb-1">Kategori *</label>
+                            <select id="editExpCategory" required class="w-full px-3 py-2 rounded-xl custom-input">
+                                <option value="Perizinan">Perizinan</option>
+                                <option value="Makan & minum">Makan & minum</option>
+                                <option value="Transportasi">Transportasi</option>
+                                <option value="Percetakan">Percetakan</option>
+                                <option value="Telepon & internet">Telepon & internet</option>
+                                <option value="Lainnya">Lainnya</option>
+                            </select>
+                        </div>
                     </div>
                     <div>
-                        <h3 class="font-bold text-slate-900 text-sm sm:text-base">Pengaturan Web App URL</h3>
-                        <p class="text-xs text-slate-500">Ganti URL Default di dalam script untuk akses permanen antar perangkat.</p>
+                        <label class="block font-semibold uppercase tracking-wider text-slate-700 mb-1">Pemberi Talangan *</label>
+                        <input type="text" id="editExpEmployee" required class="w-full px-3 py-2 rounded-xl custom-input">
                     </div>
-                </div>
-                <div>
-                    <label class="block font-semibold uppercase tracking-wider text-slate-700 text-xs mb-1">Web App Deployment URL</label>
-                    <input type="url" id="settingsUrlInput" placeholder="https://script.google.com/macros/s/.../exec" class="w-full px-3.5 py-2.5 rounded-xl custom-input text-xs font-mono">
-                </div>
-                <div class="flex space-x-3 pt-2">
-                    <button type="button" onclick="closeSettingsModal()" class="w-1/2 py-2.5 bg-slate-100 hover:bg-slate-200 text-slate-700 font-semibold rounded-xl text-xs cursor-pointer transition">Batal</button>
-                    <button type="button" onclick="saveSettingsUrl()" class="w-1/2 py-2.5 bg-brand-600 hover:bg-brand-700 text-white font-semibold rounded-xl text-xs cursor-pointer transition">Simpan & Sync</button>
-                </div>
+                    <div>
+                        <label class="block font-semibold uppercase tracking-wider text-slate-700 mb-1">Nominal Biaya (Rp) *</label>
+                        <input type="text" id="editExpNominal" oninput="formatCurrencyInput(this)" required class="w-full px-3 py-2 rounded-xl custom-input font-bold font-mono text-slate-900">
+                    </div>
+                    <div>
+                        <label class="block font-semibold uppercase tracking-wider text-slate-700 mb-1">Keterangan *</label>
+                        <textarea id="editExpNote" rows="2" required class="w-full px-3 py-2 rounded-xl custom-input"></textarea>
+                    </div>
+                    <div>
+                        <label class="block font-semibold uppercase tracking-wider text-slate-700 mb-1">Lampiran Bukti (Tambah / Hapus)</label>
+                        <div class="flex flex-wrap gap-2 mb-2">
+                            <button type="button" onclick="document.getElementById('editFileInput').click()" class="px-3 py-1.5 bg-slate-100 hover:bg-slate-200 text-slate-700 font-semibold rounded-xl text-[11px] border border-slate-300 cursor-pointer">
+                                <i class="fa-solid fa-folder-open mr-1 text-brand-600"></i> Tambah File
+                            </button>
+                            <button type="button" onclick="document.getElementById('editCameraInput').click()" class="px-3 py-1.5 bg-brand-50 hover:bg-brand-100 text-brand-700 font-semibold rounded-xl text-[11px] border border-brand-200 cursor-pointer">
+                                <i class="fa-solid fa-camera mr-1 text-brand-600"></i> Kamera
+                            </button>
+                        </div>
+                        <input type="file" id="editFileInput" accept="image/*,.pdf" multiple onchange="handleEditFilesSelected(this)" class="hidden">
+                        <input type="file" id="editCameraInput" accept="image/*" capture="environment" onchange="handleEditFilesSelected(this)" class="hidden">
+                        <div id="editReceiptPreviewContainer" class="grid grid-cols-3 sm:grid-cols-4 gap-2 mt-2 max-h-40 overflow-y-auto custom-scrollbar"></div>
+                    </div>
+
+                    <div class="flex space-x-3 pt-3 border-t border-slate-100">
+                        <button type="button" onclick="closeEditModal()" class="w-1/2 py-2.5 bg-slate-100 hover:bg-slate-200 text-slate-700 font-semibold rounded-xl text-xs cursor-pointer transition">Batal</button>
+                        <button type="submit" class="w-1/2 py-2.5 bg-blue-600 hover:bg-blue-700 text-white font-semibold rounded-xl text-xs cursor-pointer transition flex items-center justify-center space-x-1.5">
+                            <i class="fa-solid fa-floppy-disk"></i>
+                            <span>Simpan Perubahan</span>
+                        </button>
+                    </div>
+                </form>
             </div>
         </div>
 
@@ -550,23 +592,21 @@
 
     <script>
         // =========================================================================
-        // ⚠️ PENTING: MASUKKAN URL GOOGLE SCRIPT ANDA DI BAWAH INI SECARA PERMANEN
+        // URL WEB APP GOOGLE APPS SCRIPT (TERTANAM PERMANEN)
+        // Bisa langsung dibuka di perangkat mana saja tanpa setting lagi.
         // =========================================================================
-        // Ganti teks "TARUH_URL_WEB_APP_ANDA_DISINI" dengan URL Script Anda agar
-        // bisa diakses dari HP atau device manapun tanpa perlu setting berulang kali.
-        
-        const DEFAULT_WEB_APP_URL = "https://script.google.com/macros/s/AKfycbzmgOx-GrP1GRBJNGmNUOY62WKV_J8HVtSobIEui0nBjli84Y-PdfsOimZlCxxP_KjW/exec"; 
-
+        const GOOGLE_SCRIPT_URL = "https://script.google.com/macros/s/AKfycbzmgOx-GrP1GRBJNGmNUOY62WKV_J8HVtSobIEui0nBjli84Y-PdfsOimZlCxxP_KjW/exec"; 
         // =========================================================================
 
-        let GOOGLE_SCRIPT_URL = localStorage.getItem('EXPENSE_APP_URL') || DEFAULT_WEB_APP_URL;
-        
         let localStore = JSON.parse(localStorage.getItem('DANTAL_LOCAL_DATA') || '[]');
         let paymentHistoryStore = JSON.parse(localStorage.getItem('DANTAL_PAYMENT_HISTORY') || '[]');
         let uploadedFilesArray = [];
+        let editUploadedFilesArray = [];
         let confirmActionType = null;
         let pendingExpensePayload = null;
         let pendingRepayPayload = null;
+        let pendingEditPayload = null;
+        let pendingDeleteTrxId = null;
 
         function saveLocalStore() {
             localStorage.setItem('DANTAL_LOCAL_DATA', JSON.stringify(localStore));
@@ -576,29 +616,10 @@
             localStorage.setItem('DANTAL_PAYMENT_HISTORY', JSON.stringify(paymentHistoryStore));
         }
 
-        function openSettingsModal() {
-            document.getElementById('settingsUrlInput').value = GOOGLE_SCRIPT_URL;
-            document.getElementById('settingsModal').classList.remove('hidden');
-        }
-
-        function closeSettingsModal() {
-            document.getElementById('settingsModal').classList.add('hidden');
-        }
-
-        function saveSettingsUrl() {
-            let val = document.getElementById('settingsUrlInput').value.trim();
-            if (val) {
-                GOOGLE_SCRIPT_URL = val;
-                localStorage.setItem('EXPENSE_APP_URL', val);
-                closeSettingsModal();
-                fetchDataFromBackend(true); 
-            }
-        }
-
         function fetchDataFromBackend(isManual = false) {
-            if (!GOOGLE_SCRIPT_URL || GOOGLE_SCRIPT_URL.includes('TARUH_URL_WEB_APP_ANDA_DISINI')) {
+            if (!GOOGLE_SCRIPT_URL) {
                 if (isManual) {
-                    showAlert('Perhatian', 'URL Web App belum diatur di dalam script atau setting. Silakan set URL Web App terlebih dahulu.', false);
+                    showAlert('Perhatian', 'URL Web App belum dikonfigurasi di dalam kode.', false);
                 }
                 return;
             }
@@ -647,6 +668,10 @@
                 executeSaveExpense();
             } else if (confirmActionType === "SAVE_REPAY") {
                 executeSaveRepayment();
+            } else if (confirmActionType === "EDIT_EXPENSE") {
+                executeEditExpense();
+            } else if (confirmActionType === "DELETE_EXPENSE") {
+                executeDeleteExpense();
             }
         }
 
@@ -668,6 +693,7 @@
             .then(res => {
                 showAlert('Berhasil Disimpan', res.message || 'Data Hutang Talangan Pengeluaran berhasil disimpan ke Google Sheet!', true, false);
                 resetExpenseForm();
+                fetchDataFromBackend(false);
             })
             .catch(err => {
                 showAlert('Tersimpan Lokal', 'Data berhasil tersimpan di penyimpanan perangkat ini!', true, false);
@@ -715,6 +741,9 @@
                 renderPaymentHistory();
             }
             if (tabId === 'tabLaporan') renderReportTable();
+
+            // Sinkronisasi otomatis di latar belakang setiap kali berpindah tab
+            fetchDataFromBackend(false);
         }
 
         function showAlert(title, message, isSuccess = true, isLoading = false) {
@@ -815,7 +844,6 @@
             });
         }
 
-        // BUKA FILE LANGSUNG KE TAB BARU TANPA MODAL EMBED
         function previewMediaDirect(fileIndexOrItem, source = 'form', maybeTrxId = null) {
             let item = null;
             if (source === 'form') {
@@ -839,10 +867,7 @@
             let isDriveLink = targetUrl.includes('drive.google.com');
             
             if (isDriveLink) {
-                // Manipulasi Link Google Drive ke format Preview / Raw Image
                 let isPdf = String(item.type || '').toLowerCase().includes('pdf') || String(item.name || '').toLowerCase().endsWith('.pdf');
-                
-                // Cari ID Unik Google Drive
                 let driveIdMatch = targetUrl.match(/[-\w]{25,}/); 
                 if (driveIdMatch && driveIdMatch[0]) {
                     let driveId = driveIdMatch[0];
@@ -854,7 +879,6 @@
                 }
             }
             
-            // Langsung buka di Tab Baru. Solusi terbaik menembus blokiran Microsoft Edge/Chrome.
             let newWindow = window.open();
             if (newWindow) {
                 if (targetUrl.startsWith('data:image')) {
@@ -911,7 +935,7 @@
             
             let repaySel = document.getElementById('repayEmployee');
             let currentRepayVal = repaySel.value;
-            repaySel.innerHTML = '<option value="">-- Pilih Karyawan --</option>';
+            repaySel.innerHTML = '<option value="">-- Pilih Pemberi Talangan --</option>';
             employees.forEach(emp => {
                 repaySel.innerHTML += `<option value="${emp}">${emp}</option>`;
             });
@@ -920,7 +944,7 @@
             let histSel = document.getElementById('historyFilterEmployee');
             let currentHistVal = histSel ? histSel.value : 'ALL';
             if (histSel) {
-                histSel.innerHTML = '<option value="ALL">Semua Karyawan</option>';
+                histSel.innerHTML = '<option value="ALL">Semua Pemberi Talangan</option>';
                 employees.forEach(emp => {
                     histSel.innerHTML += `<option value="${emp}">${emp}</option>`;
                 });
@@ -929,7 +953,7 @@
 
             let dashSel = document.getElementById('dashFilterEmployee');
             let currentDashVal = dashSel.value;
-            dashSel.innerHTML = '<option value="ALL">Semua Karyawan</option>';
+            dashSel.innerHTML = '<option value="ALL">Semua Pemberi Talangan</option>';
             employees.forEach(emp => {
                 dashSel.innerHTML += `<option value="${emp}">${emp}</option>`;
             });
@@ -937,7 +961,7 @@
 
             let repSel = document.getElementById('reportFilterEmployee');
             let currentRepVal = repSel.value;
-            repSel.innerHTML = '<option value="ALL">Semua Karyawan</option>';
+            repSel.innerHTML = '<option value="ALL">Semua Pemberi Talangan</option>';
             employees.forEach(emp => {
                 repSel.innerHTML += `<option value="${emp}">${emp}</option>`;
             });
@@ -973,9 +997,9 @@
             document.getElementById('confirmSummaryBox').innerHTML = `
                 <p><b>ID Transaksi:</b> ${pendingExpensePayload.id_transaksi}</p>
                 <p><b>Tanggal:</b> ${pendingExpensePayload.tanggal}</p>
-                <p><b>Karyawan:</b> ${pendingExpensePayload.nama_karyawan}</p>
+                <p><b>Pemberi Talangan:</b> ${pendingExpensePayload.nama_karyawan}</p>
                 <p><b>Kategori:</b> ${pendingExpensePayload.kategori}</p>
-                <p><b>Nominal Dantal:</b> <span class="text-brand-700 font-bold">${formatRp(pendingExpensePayload.nominal)}</span></p>
+                <p><b>Nominal Talangan:</b> <span class="text-brand-700 font-bold">${formatRp(pendingExpensePayload.nominal)}</span></p>
                 <p><b>Keterangan:</b> ${pendingExpensePayload.keterangan}</p>
                 <p><b>Jumlah Bukti:</b> ${pendingExpensePayload.files.length} file dilampirkan</p>
             `;
@@ -1004,7 +1028,7 @@
                                     .sort((a, b) => new Date(a.tanggal) - new Date(b.tanggal));
                 
                 if (unp.length === 0) {
-                    checkboxesContainer.innerHTML = '<p class="text-xs text-slate-400 italic">Tidak ada transaksi yang belum lunas untuk karyawan ini.</p>';
+                    checkboxesContainer.innerHTML = '<p class="text-xs text-slate-400 italic">Tidak ada transaksi yang belum lunas untuk pemberi talangan ini.</p>';
                 } else {
                     unp.forEach(trx => {
                         let div = document.createElement('label');
@@ -1026,7 +1050,7 @@
                     });
                 }
             } else {
-                checkboxesContainer.innerHTML = '<p class="text-xs text-slate-400 italic">Pilih karyawan terlebih dahulu.</p>';
+                checkboxesContainer.innerHTML = '<p class="text-xs text-slate-400 italic">Pilih pemberi talangan terlebih dahulu.</p>';
             }
 
             let lblSelectAll = document.getElementById('lblSelectAllText');
@@ -1074,8 +1098,8 @@
             let lblSelectedTotalAmount = document.getElementById('lblSelectedTotalAmount');
 
             if (!emp) {
-                previewList.innerHTML = '<p class="text-slate-400 italic">Pilih karyawan terlebih dahulu.</p>';
-                lblTotalAvail.innerText = "Sisa Hutang Karyawan: Rp 0";
+                previewList.innerHTML = '<p class="text-slate-400 italic">Pilih pemberi talangan terlebih dahulu.</p>';
+                lblTotalAvail.innerText = "Sisa Hutang Pemberi Talangan: Rp 0";
                 if (containerApplyBtn) containerApplyBtn.classList.add('hidden');
                 return;
             }
@@ -1087,7 +1111,7 @@
             lblTotalAvail.innerText = `Sisa Hutang ${emp}: ${formatRp(totalDebt)}`;
 
             if (employeeTrxs.length === 0) {
-                previewList.innerHTML = '<p class="text-emerald-600 font-semibold"><i class="fa-solid fa-circle-check"></i> Karyawan ini tidak memiliki outstanding hutang talangan!</p>';
+                previewList.innerHTML = '<p class="text-emerald-600 font-semibold"><i class="fa-solid fa-circle-check"></i> Pemberi talangan ini tidak memiliki outstanding hutang talangan!</p>';
                 if (containerApplyBtn) containerApplyBtn.classList.add('hidden');
                 return;
             }
@@ -1099,7 +1123,7 @@
                 if (containerApplyBtn) containerApplyBtn.classList.add('hidden');
 
                 if (payNominal <= 0) {
-                    previewList.innerHTML = `<p class="text-slate-500">Karyawan memiliki ${employeeTrxs.length} transaksi belum lunas. Masukkan nominal untuk melihat alokasi FIFO.</p>`;
+                    previewList.innerHTML = `<p class="text-slate-500">Pemberi talangan memiliki ${employeeTrxs.length} transaksi belum lunas. Masukkan nominal untuk melihat alokasi FIFO.</p>`;
                     return;
                 }
 
@@ -1126,7 +1150,7 @@
                 });
 
                 if (remainingPay > 0) {
-                    html += `<p class="text-rose-600 font-bold mt-1"><i class="fa-solid fa-triangle-exclamation"></i> Kelebihan Pembayaran: ${formatRp(remainingPay)} (Melebihi total sisa hutang karyawan!)</p>`;
+                    html += `<p class="text-rose-600 font-bold mt-1"><i class="fa-solid fa-triangle-exclamation"></i> Kelebihan Pembayaran: ${formatRp(remainingPay)} (Melebihi total sisa hutang pemberi talangan!)</p>`;
                 }
             } else {
                 let checkedBoxes = document.querySelectorAll('input[name="selectedTrxCheck"]:checked');
@@ -1192,7 +1216,7 @@
             let note = document.getElementById('repayNote').value.trim();
 
             if (!emp || nom <= 0) {
-                showAlert('Form Tidak Lengkap', 'Pilih karyawan dan masukkan nominal pembayaran valid.', false);
+                showAlert('Form Tidak Lengkap', 'Pilih pemberi talangan dan masukkan nominal pembayaran valid.', false);
                 return;
             }
 
@@ -1217,7 +1241,7 @@
             };
 
             confirmActionType = "SAVE_REPAY";
-            document.getElementById('confirmModalTitle').innerText = "Konfirmasi Pembayaran Penggantian Dantal";
+            document.getElementById('confirmModalTitle').innerText = "Konfirmasi Pembayaran Penggantian Talangan";
             document.getElementById('confirmModalSub').innerText = "Apakah rincian pengembalian dana ini sudah sesuai?";
 
             let modeDesc = mode === 'FIFO' 
@@ -1226,7 +1250,7 @@
 
             document.getElementById('confirmSummaryBox').innerHTML = `
                 <p><b>Tgl Pembayaran:</b> ${date}</p>
-                <p><b>Penerima Karyawan:</b> ${emp}</p>
+                <p><b>Pemberi Talangan:</b> ${emp}</p>
                 <p><b>Mode Alokasi:</b> ${modeDesc}</p>
                 <p><b>Nominal Pembayaran:</b> <span class="text-emerald-700 font-bold">${formatRp(nom)}</span></p>
                 <p><b>Keterangan/Ref:</b> ${note}</p>
@@ -1292,11 +1316,12 @@
             })
             .then(res => res.json())
             .then(res => {
-                showAlert('Pembayaran Sukses', res.message || 'Pembayaran penggantian dantal berhasil diproses!', true, false);
+                showAlert('Pembayaran Sukses', res.message || 'Pembayaran penggantian talangan berhasil diproses!', true, false);
                 document.getElementById('repayForm').reset();
                 document.getElementById('repayDate').valueAsDate = new Date();
                 onRepayEmployeeChange();
                 renderPaymentHistory();
+                fetchDataFromBackend(false);
             })
             .catch(err => {
                 showAlert('Pembayaran Sukses', 'Pembayaran penggantian berhasil diperbarui di database lokal!', true, false);
@@ -1337,9 +1362,6 @@
             });
         }
 
-        // ==========================================
-        // FITUR DASHBOARD (SUMMARY & RINCIAN) BARU
-        // ==========================================
         function renderDashboard() {
             let selectedEmp = document.getElementById('dashFilterEmployee').value;
             let data = localStore;
@@ -1348,10 +1370,9 @@
                 data = data.filter(x => x.nama_karyawan === selectedEmp);
             }
 
-            // Hitung KPI
-            let totalDantal = data.reduce((s, x) => s + (Number(x.nominal)||0), 0);
-            let totalDiganti = data.reduce((s, x) => s + (Number(x.nominal_diganti)||0), 0);
-            let sisaHutang = data.reduce((s, x) => s + (Number(x.sisa_hutang)||0), 0);
+            let totalDantal = data.reduce((s, x) => s + (Number(x.nominal) || 0), 0);
+            let totalDiganti = data.reduce((s, x) => s + (Number(x.nominal_diganti) || 0), 0);
+            let sisaHutang = data.reduce((s, x) => s + (Number(x.sisa_hutang) || 0), 0);
             let ratio = totalDantal > 0 ? Math.round((totalDiganti / totalDantal) * 100) : 0;
             let unpaidCount = data.filter(x => x.sisa_hutang > 0).length;
 
@@ -1363,13 +1384,12 @@
             document.getElementById('kpiRatioPercent').innerText = `${ratio}%`;
             document.getElementById('kpiRatioBar').style.width = `${ratio}%`;
 
-            // Setup Year Select
             let yearSelect = document.getElementById('dashYear');
             if (yearSelect.options.length === 0) {
                 let years = new Set();
                 data.forEach(trx => {
                     if (trx.tanggal && trx.tanggal.length >= 4) {
-                        years.add(trx.tanggal.substring(0,4));
+                        years.add(trx.tanggal.substring(0, 4));
                     }
                 });
                 let currY = new Date().getFullYear().toString();
@@ -1379,42 +1399,41 @@
                 });
                 yearSelect.value = currY;
             }
-            
+
             let selectedYear = parseInt(yearSelect.value) || new Date().getFullYear();
 
-            // Kalkulasi Summary Tahunan
             let initialBalance = 0;
             data.forEach(trx => {
-                let yDantal = parseInt(trx.tanggal ? trx.tanggal.substring(0,4) : 9999);
+                let yDantal = parseInt(trx.tanggal ? trx.tanggal.substring(0, 4) : 9999);
                 if (yDantal < selectedYear) {
                     initialBalance += (Number(trx.nominal) || 0);
                 }
 
                 if (trx.history_pembayaran && Array.isArray(trx.history_pembayaran)) {
                     trx.history_pembayaran.forEach(pay => {
-                        let yPay = parseInt(pay.tanggal ? pay.tanggal.substring(0,4) : 9999);
+                        let yPay = parseInt(pay.tanggal ? pay.tanggal.substring(0, 4) : 9999);
                         if (yPay < selectedYear) {
                             initialBalance -= (Number(pay.nominal) || 0);
                         }
                     });
                 } else if (trx.tanggal_diganti && trx.tanggal_diganti !== '-') {
-                     let yPay = parseInt(trx.tanggal_diganti.substring(0,4));
-                     if (yPay < selectedYear) {
-                         initialBalance -= (Number(trx.nominal_diganti) || 0);
-                     }
+                    let yPay = parseInt(trx.tanggal_diganti.substring(0, 4));
+                    if (yPay < selectedYear) {
+                        initialBalance -= (Number(trx.nominal_diganti) || 0);
+                    }
                 }
             });
 
             let tbodySummary = document.getElementById('summaryTableBody');
             tbodySummary.innerHTML = '';
-            
-            const monthNames = ['Januari','Februari','Maret','April','Mei','Juni','Juli','Agustus','September','Oktober','November','Desember'];
+
+            const monthNames = ['Januari', 'Februari', 'Maret', 'April', 'Mei', 'Juni', 'Juli', 'Agustus', 'September', 'Oktober', 'November', 'Desember'];
             let runningSaldo = initialBalance;
 
             for (let m = 0; m < 12; m++) {
                 let monthStr = (m + 1).toString().padStart(2, '0');
                 let targetPrefix = `${selectedYear}-${monthStr}`;
-                
+
                 let mutasiTambah = 0;
                 let mutasiKurang = 0;
 
@@ -1429,7 +1448,6 @@
                             }
                         });
                     } else if (trx.tanggal_diganti && trx.tanggal_diganti.startsWith(targetPrefix)) {
-                        // fallback jika history kosong tapi status lunas ada tanggalnya
                         mutasiKurang += (Number(trx.nominal_diganti) || 0);
                     }
                 });
@@ -1450,40 +1468,35 @@
                 tbodySummary.appendChild(tr);
             }
 
-            // Tabel 2: Rincian Harian per Bulan (Grouping by Date)
             let dailyMonthSelect = document.getElementById('dashDailyMonth');
             let monthSet = new Set();
-            
-            // Set Default Bulan Ini
+
             let currM = new Date().getMonth() + 1;
             let currY = new Date().getFullYear();
             let currentYYYYMM = `${currY}-${currM.toString().padStart(2, '0')}`;
             monthSet.add(currentYYYYMM);
 
-            // Kumpulkan daftar bulan unik dari data
             data.forEach(trx => {
                 if (trx.tanggal && trx.tanggal.length >= 7) monthSet.add(trx.tanggal.substring(0, 7));
                 if (trx.history_pembayaran && Array.isArray(trx.history_pembayaran)) {
-                     trx.history_pembayaran.forEach(pay => {
-                         if (pay.tanggal && pay.tanggal.length >= 7) monthSet.add(pay.tanggal.substring(0, 7));
-                     });
+                    trx.history_pembayaran.forEach(pay => {
+                        if (pay.tanggal && pay.tanggal.length >= 7) monthSet.add(pay.tanggal.substring(0, 7));
+                    });
                 } else if (trx.tanggal_diganti && trx.tanggal_diganti !== '-') {
                     if (trx.tanggal_diganti.length >= 7) monthSet.add(trx.tanggal_diganti.substring(0, 7));
                 }
             });
 
-            // Urutkan Bulan dari terbaru ke terlama
             let monthArr = Array.from(monthSet).sort().reverse();
             let selectedYYYYMM = dailyMonthSelect.value || currentYYYYMM;
-            
+
             dailyMonthSelect.innerHTML = '';
             monthArr.forEach(ym => {
                 let [y, m] = ym.split('-');
                 let mName = monthNames[parseInt(m) - 1];
                 dailyMonthSelect.innerHTML += `<option value="${ym}">${mName} ${y}</option>`;
             });
-            
-            // Set nilai dropdown sesuai pilihan terakhir, atau default bulan ini
+
             if (monthArr.includes(selectedYYYYMM)) {
                 dailyMonthSelect.value = selectedYYYYMM;
             } else {
@@ -1491,17 +1504,14 @@
                 selectedYYYYMM = currentYYYYMM;
             }
 
-            // Hitung akumulasi Dantal & Ganti per Tanggal
             let dailyData = {}; 
             
             data.forEach(trx => {
-                // Kalkulasi Dantal
                 if (trx.tanggal && trx.tanggal.startsWith(selectedYYYYMM)) {
                     let d = trx.tanggal;
                     if (!dailyData[d]) dailyData[d] = { dantal: 0, ganti: 0 };
                     dailyData[d].dantal += (Number(trx.nominal) || 0);
                 }
-                // Kalkulasi Ganti
                 if (trx.history_pembayaran && Array.isArray(trx.history_pembayaran)) {
                     trx.history_pembayaran.forEach(pay => {
                         if (pay.tanggal && pay.tanggal.startsWith(selectedYYYYMM)) {
@@ -1520,7 +1530,6 @@
             let tbodyCurr = document.getElementById('currentMonthTableBody');
             tbodyCurr.innerHTML = '';
             
-            // Render ke Tabel dengan urutan dari tanggal terbaru
             let dailyKeys = Object.keys(dailyData).sort().reverse();
             
             if (dailyKeys.length === 0) {
@@ -1542,9 +1551,6 @@
             }
         }
 
-        // ==========================================
-        // FILTER & SORTING LAPORAN TERBARU
-        // ==========================================
         function renderReportTable() {
             let searchInput = document.getElementById('reportSearch');
             let statusSelect = document.getElementById('reportFilterStatus');
@@ -1574,14 +1580,12 @@
                 return matchSearch && matchStatus && matchEmp && matchDate;
             });
 
-            // URUTAN (SORTING): Tanggal Terakhir > No Transaksi Terakhir
             filtered.sort((a, b) => {
                 let dateA = a.tanggal || "";
                 let dateB = b.tanggal || "";
                 if (dateA > dateB) return -1;
                 if (dateA < dateB) return 1;
                 
-                // Jika tanggal sama, urutkan dari ID Terbesar/Terbaru
                 let idA = a.id_transaksi || "";
                 let idB = b.id_transaksi || "";
                 if (idA > idB) return -1;
@@ -1649,6 +1653,9 @@
                         ? `<button type="button" onclick="quickPayFromTable('${item.nama_karyawan}', '${item.id_transaksi}')" class="px-2.5 py-1 bg-emerald-600 hover:bg-emerald-700 text-white text-[10px] font-bold rounded-lg cursor-pointer transition shadow-xs">Bayar</button>`
                         : `<span class="text-emerald-600 font-bold text-[10px]"><i class="fa-solid fa-check-double"></i> Selesai</span>`;
 
+                    let editActionBtn = `<button type="button" onclick="openEditModal('${item.id_transaksi}')" class="px-2 py-1 bg-blue-50 hover:bg-blue-100 text-blue-700 border border-blue-200 text-[10px] font-bold rounded-lg cursor-pointer transition" title="Edit Data / Tambah Bukti"><i class="fa-solid fa-pen"></i> Edit</button>`;
+                    let deleteActionBtn = `<button type="button" onclick="confirmDeleteExpense('${item.id_transaksi}')" class="px-2 py-1 bg-rose-50 hover:bg-rose-100 text-rose-700 border border-rose-200 text-[10px] font-bold rounded-lg cursor-pointer transition" title="Hapus Data"><i class="fa-solid fa-trash"></i> Hapus</button>`;
+
                     let tr = document.createElement('tr');
                     tr.className = "hover:bg-slate-50 transition border-b border-slate-100";
                     tr.innerHTML = `
@@ -1666,7 +1673,13 @@
                             </span>
                         </td>
                         <td class="py-3 px-3 text-center whitespace-nowrap">${fileBadgesHtml}</td>
-                        <td class="py-3 px-3 text-center whitespace-nowrap">${payActionBtn}</td>
+                        <td class="py-3 px-3 text-center whitespace-nowrap">
+                            <div class="flex items-center justify-center space-x-1.5">
+                                ${editActionBtn}
+                                ${deleteActionBtn}
+                                ${payActionBtn}
+                            </div>
+                        </td>
                     `;
                     tbody.appendChild(tr);
                 });
@@ -1705,6 +1718,230 @@
 
                 updateRepayPreview();
             }
+        }
+
+        // ==========================================
+        // FITUR EDIT TRANSAKSI & LAMPIRAN BUKTI
+        // ==========================================
+        function openEditModal(trxId) {
+            let trx = localStore.find(x => x.id_transaksi === trxId);
+            if (!trx) return;
+
+            document.getElementById('editTrxId').value = trx.id_transaksi;
+            document.getElementById('editModalTrxIdLabel').innerText = trx.id_transaksi;
+            document.getElementById('editExpDate').value = trx.tanggal;
+            document.getElementById('editExpEmployee').value = trx.nama_karyawan;
+            document.getElementById('editExpCategory').value = trx.kategori;
+            document.getElementById('editExpNominal').value = (Number(trx.nominal) || 0).toLocaleString('id-ID');
+            document.getElementById('editExpNote').value = trx.keterangan || '';
+
+            // Salin file yang sudah ada (baik URL maupun base64)
+            editUploadedFilesArray = Array.isArray(trx.files) ? JSON.parse(JSON.stringify(trx.files)) : [];
+            renderEditReceiptPreviews();
+
+            document.getElementById('editModal').classList.remove('hidden');
+        }
+
+        function closeEditModal() {
+            document.getElementById('editModal').classList.add('hidden');
+        }
+
+        function handleEditFilesSelected(input) {
+            if (!input.files || input.files.length === 0) return;
+            let files = Array.from(input.files);
+
+            if (editUploadedFilesArray.length + files.length > 20) {
+                showAlert('Batas Maksimal', 'Maksimal lampiran bukti transaksi adalah 20 file.', false);
+                return;
+            }
+
+            files.forEach(file => {
+                let reader = new FileReader();
+                reader.onload = function(e) {
+                    editUploadedFilesArray.push({
+                        name: file.name,
+                        type: file.type || (file.name.endsWith('.pdf') ? 'application/pdf' : 'image/jpeg'),
+                        base64: e.target.result
+                    });
+                    renderEditReceiptPreviews();
+                };
+                reader.readAsDataURL(file);
+            });
+            input.value = '';
+        }
+
+        function renderEditReceiptPreviews() {
+            let container = document.getElementById('editReceiptPreviewContainer');
+            container.innerHTML = '';
+
+            if (editUploadedFilesArray.length === 0) {
+                container.innerHTML = '<p class="col-span-full text-[11px] text-slate-400 italic">Belum ada bukti terlampir.</p>';
+                return;
+            }
+
+            editUploadedFilesArray.forEach((item, index) => {
+                let div = document.createElement('div');
+                div.className = "relative border rounded-xl p-1.5 bg-slate-50 flex flex-col items-center justify-center aspect-square overflow-hidden shadow-xs";
+
+                let itemType = String(item.type || '').toLowerCase();
+                let itemName = String(item.name || ('File ' + (index + 1)));
+                let itemUrl = item.url || '';
+                let isPdf = itemType.includes('pdf') || itemName.toLowerCase().endsWith('.pdf') || itemUrl.toLowerCase().includes('.pdf');
+
+                if (isPdf) {
+                    div.innerHTML = `
+                        <i class="fa-solid fa-file-pdf text-rose-600 text-2xl mb-1"></i>
+                        <span class="text-[9px] text-slate-600 text-center truncate w-full px-1">${itemName}</span>
+                    `;
+                } else if (item.base64) {
+                    div.innerHTML = `<img src="${item.base64}" class="w-full h-full object-cover rounded-lg">`;
+                } else {
+                    div.innerHTML = `
+                        <i class="fa-brands fa-google-drive text-blue-600 text-2xl mb-1"></i>
+                        <span class="text-[9px] text-slate-600 text-center truncate w-full px-1">${itemName}</span>
+                    `;
+                }
+
+                let delBtn = document.createElement('button');
+                delBtn.type = "button";
+                delBtn.innerHTML = '<i class="fa-solid fa-xmark"></i>';
+                delBtn.className = "absolute top-1 right-1 bg-rose-600 text-white rounded-full w-4 h-4 text-[9px] flex items-center justify-center shadow cursor-pointer";
+                delBtn.onclick = () => {
+                    editUploadedFilesArray.splice(index, 1);
+                    renderEditReceiptPreviews();
+                };
+
+                div.appendChild(delBtn);
+                container.appendChild(div);
+            });
+        }
+
+        function handleEditFormSubmit(e) {
+            e.preventDefault();
+
+            let trxId = document.getElementById('editTrxId').value;
+            let newDate = document.getElementById('editExpDate').value;
+            let newEmp = document.getElementById('editExpEmployee').value.trim();
+            let newCat = document.getElementById('editExpCategory').value;
+            let newNom = parseRawNumber(document.getElementById('editExpNominal').value);
+            let newNote = document.getElementById('editExpNote').value.trim();
+
+            pendingEditPayload = {
+                id_transaksi: trxId,
+                tanggal: newDate,
+                nama_karyawan: newEmp,
+                kategori: newCat,
+                nominal: newNom,
+                keterangan: newNote,
+                files: editUploadedFilesArray
+            };
+
+            closeEditModal();
+            confirmActionType = "EDIT_EXPENSE";
+            document.getElementById('confirmModalTitle').innerText = "Konfirmasi Perubahan Data";
+            document.getElementById('confirmModalSub').innerText = "Apakah Anda yakin mau mengganti data transaksi ini?";
+            document.getElementById('confirmSummaryBox').innerHTML = `
+                <p><b>ID Transaksi:</b> ${pendingEditPayload.id_transaksi}</p>
+                <p><b>Tanggal:</b> ${pendingEditPayload.tanggal}</p>
+                <p><b>Pemberi Talangan:</b> ${pendingEditPayload.nama_karyawan}</p>
+                <p><b>Kategori:</b> ${pendingEditPayload.kategori}</p>
+                <p><b>Nominal Baru:</b> <span class="text-blue-700 font-bold">${formatRp(pendingEditPayload.nominal)}</span></p>
+                <p><b>Keterangan:</b> ${pendingEditPayload.keterangan}</p>
+                <p><b>Jumlah Bukti:</b> ${pendingEditPayload.files.length} file</p>
+            `;
+            document.getElementById('confirmModal').classList.remove('hidden');
+        }
+
+        function executeEditExpense() {
+            let payload = pendingEditPayload;
+            if (!payload) return;
+
+            showAlert('Menyimpan Perubahan', 'Memperbarui data transaksi & lampiran bukti...', true, true);
+
+            // Update data di penyimpanan lokal
+            let trx = localStore.find(x => x.id_transaksi === payload.id_transaksi);
+            if (trx) {
+                trx.tanggal = payload.tanggal;
+                trx.nama_karyawan = payload.nama_karyawan;
+                trx.kategori = payload.kategori;
+                trx.nominal = payload.nominal;
+                trx.keterangan = payload.keterangan;
+                trx.sisa_hutang = Math.max(0, payload.nominal - (Number(trx.nominal_diganti) || 0));
+                trx.status_pembayaran = trx.sisa_hutang === 0 ? 'Lunas' : ((Number(trx.nominal_diganti) || 0) > 0 ? 'Sebagian' : 'Belum');
+                trx.files = payload.files;
+                saveLocalStore();
+            }
+
+            fetch(GOOGLE_SCRIPT_URL, {
+                method: 'POST',
+                headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+                redirect: 'follow',
+                body: JSON.stringify({ action: 'editExpense', payload: payload })
+            })
+            .then(res => res.json())
+            .then(res => {
+                populateEmployeeDropdowns();
+                renderDashboard();
+                renderReportTable();
+                showAlert('Berhasil Diperbarui', res.message || 'Data transaksi & lampiran bukti berhasil diperbarui!', true, false);
+                fetchDataFromBackend(false);
+            })
+            .catch(err => {
+                populateEmployeeDropdowns();
+                renderDashboard();
+                renderReportTable();
+                showAlert('Tersimpan Lokal', 'Perubahan disimpan lokal. Gagal terhubung ke Google Sheet.', false, false);
+            });
+        }
+
+        function confirmDeleteExpense(trxId) {
+            let trx = localStore.find(x => x.id_transaksi === trxId);
+            if (!trx) return;
+
+            pendingDeleteTrxId = trxId;
+            confirmActionType = "DELETE_EXPENSE";
+            document.getElementById('confirmModalTitle').innerText = "Konfirmasi Hapus Data";
+            document.getElementById('confirmModalSub').innerText = "Apakah Anda yakin mau menghapus data transaksi ini? Tindakan ini tidak dapat dibatalkan.";
+            document.getElementById('confirmSummaryBox').innerHTML = `
+                <p><b>ID Transaksi:</b> ${trx.id_transaksi}</p>
+                <p><b>Tanggal:</b> ${trx.tanggal}</p>
+                <p><b>Pemberi Talangan:</b> ${trx.nama_karyawan}</p>
+                <p><b>Kategori:</b> ${trx.kategori}</p>
+                <p><b>Nominal:</b> <span class="text-rose-600 font-bold">${formatRp(trx.nominal)}</span></p>
+                <p><b>Keterangan:</b> ${trx.keterangan || '-'}</p>
+            `;
+            document.getElementById('confirmModal').classList.remove('hidden');
+        }
+
+        function executeDeleteExpense() {
+            if (!pendingDeleteTrxId) return;
+            let trxId = pendingDeleteTrxId;
+
+            showAlert('Menghapus Data', 'Sedang menghapus transaksi dari Google Sheet...', true, true);
+
+            localStore = localStore.filter(x => x.id_transaksi !== trxId);
+            saveLocalStore();
+
+            fetch(GOOGLE_SCRIPT_URL, {
+                method: 'POST',
+                headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+                redirect: 'follow',
+                body: JSON.stringify({ action: 'deleteExpense', payload: { id_transaksi: trxId } })
+            })
+            .then(res => res.json())
+            .then(res => {
+                populateEmployeeDropdowns();
+                renderDashboard();
+                renderReportTable();
+                showAlert('Berhasil Dihapus', res.message || 'Data transaksi berhasil dihapus!', true, false);
+                fetchDataFromBackend(false);
+            })
+            .catch(err => {
+                populateEmployeeDropdowns();
+                renderDashboard();
+                renderReportTable();
+                showAlert('Terhapus Lokal', 'Data dihapus secara lokal. Gagal terhubung ke Google Sheet.', false, false);
+            });
         }
 
         window.addEventListener('DOMContentLoaded', () => {
